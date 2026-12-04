@@ -140,6 +140,9 @@ dialog input,dialog textarea{display:block;width:100%;margin-top:.3rem;backgroun
 dialog{overflow:auto}
 .q.cfg output{display:inline-block;min-width:0;margin-right:.1rem}
 .q.cfg .a span{display:inline}
+.grp[hidden]{display:none}
+.blk .s{margin:.1rem 0 .7rem;color:var(--mute);font-size:.92rem;line-height:1.5}
+.blk .s b{color:var(--ink);font-weight:500}
 .grp{border:0;margin:0 0 1.2rem;padding:0;min-width:0}
 .grp legend{padding:0;margin-bottom:.55rem;font:500 1.02rem var(--sans);color:var(--ink)}
 .grp legend small{margin-left:.6rem;color:var(--mute);font-weight:300;font-size:.82rem}
@@ -251,6 +254,8 @@ SAB={t:'Sabor',r:['Búfalo','BBQ','Mango habanero','Lemon pepper','Parmesano']},
 MAL={t:'Sabor',r:['Chocolate','Vainilla','Fresa']},
 LIC={t:'Sabor',r:['Fresa','Nuez','Avena','Plátano','Chocolate']},
 HUE={t:'Tus huevos',r:['Salchicha','Chorizo','Rancheros','Divorciados','Al albañil','A la mexicana','Jamón','Tocino']},
+EXT={t:'Extra con arroz',x:[['Plátano',14],['Huevo',14]],w:['Segundo tiempo','Arroz']},
+T3='<b>Primer tiempo:</b> Consomé o sopa del día<br><b>Segundo tiempo:</b> a elegir<br>· Pasta: quesos, boloñesa, al burro o pesto<br>· Arroz<br>· Agrega plátano o huevo por $14 (solo con arroz)',
 gx=(n,p)=>({t:'Extras',x:[[n,p]]});
 const P3=0; /* precio extra del tercer tiempo, si lo cobran: cámbialo aquí */
 const G3={t:'Tercer tiempo (guisado del día)',o:[['Pollo en mole verde',P3],['Pollo en mole rojo',P3],['Cochinita pibil',P3],['Enmoladas (3 pz)',P3],['Tacos dorados (3 pz)',P3],['Enchiladas verdes (3 pz)',P3],['Enchiladas suizas (3 pz)',P3+24]]};
@@ -264,11 +269,11 @@ const D=[
 {h:'Chilaquiles sencillos',p:125,inc:'des',g:[SAL],n:'Salsa verde, ranchera o mole, con frijoles refritos. Agrega:',i:[['Pollo deshebrado',140],['Carne asada',155],['Huevo',137],['Pechuga asada',155],['Pechuga empanizada',168],['Milanesa de res',168]]},
 {h:'Enchiladas rellenas de pollo',p:144,inc:'des',g:[ENC,gx('Gratinadas',24)],n:'Verdes, rojas o enmoladas. Gratinadas por $24 más.'},
 {h:'Molletes de queso (2 pz)',p:132,inc:'des',n:'Pan crujiente con mezcla de quesos gratinados. Con:',i:[['Jamón',148],['Chorizo',148],['Tocino',158],['Pechuga asada',168],['Pechuga empanizada',178],['Milanesa',178],['Molletes El Patio',165,'Gouda, mozzarella y parmesano con tocino crujiente y rebanadas de aguacate']]}]},
-{id:'com',tab:'Menús de comida',side:'Lado B',sub:'Menús de la comida',b:[
-{h:'Menú de El Patio',p:135,inc:'men',g:[PT,ST,G3,{t:'Extras',x:[['Plátano',14],['Huevo',14]]}],n:'Dos tiempos a elegir, más tu guisado del día si quieres. Incluye vaso de agua y plato de frijoles refritos.',i:[['Primer tiempo','','Consomé o sopa del día'],['Segundo tiempo','','Pasta (quesos, boloñesa, al burro o pesto) o arroz. Agrega plátano o huevo por $14']]},
+{id:'com',tab:'Menú 3 tiempos',side:'Lado B',sub:'Menús de 3 tiempos',b:[
+{h:'Menú de El Patio',p:135,inc:'men',g:[PT,ST,G3,EXT],s:T3,n:'Incluye vaso de agua y plato de frijoles refritos. Si quieres, agrégale tu tercer tiempo (guisado del día).'},
 {h:'Tercer tiempo',n:'Pregunta por el guisado del día. Lo eliges al pedir el Menú de El Patio.',tags:['Pollo en mole verde','Pollo en mole rojo','Cochinita pibil','Enmoladas (3 pz)','Tacos dorados (3 pz)','Enchiladas verdes (3 pz)','Hazlas suizas por $24 más']},
-{h:'Menú ejecutivo',p:173,c:1,g:[GUA,PT,ST],n:'Incluye guarnición de ensalada y papas a la francesa o vegetales. Primer y segundo tiempo a elegir, más:',i:[['Pechuga a la plancha'],['Pechuga empanizada'],['Pescaditos fritos (2 pz)'],['Milanesa de res'],['Filete de pescado','','Empanizado, empapelado, crema de chipotle o al ajillo',[{t:'Preparación',r:['Empanizado','Empapelado','Crema de chipotle','Al ajillo']}]],['Parrillada argentina','','Chorizo argentino y chistorra'],['Carne asada']]},
-{h:'Menú especial',p:197,c:1,g:[PT,ST],n:'Primer y segundo tiempo a elegir, más:',i:[['Hamburguesa Prime','','Pan brioche, 170 g de jugosa carne prime con queso amarillo, tocino y cebolla caramelizada, con papas a la francesa'],['Tampiqueña de arrachera','','150 g de jugosa arrachera con 2 dobladitas bañadas en la salsa que prefieras, papas a la francesa y guacamole',[SALT]]]}]},
+{h:'Menú ejecutivo',p:173,c:1,g:[GUA,PT,ST,EXT],s:T3,n:'Incluye guarnición de ensalada y papas a la francesa o vegetales. Elige tu platillo fuerte:',i:[['Pechuga a la plancha'],['Pechuga empanizada'],['Pescaditos fritos (2 pz)'],['Milanesa de res'],['Filete de pescado','','Empanizado, empapelado, crema de chipotle o al ajillo',[{t:'Preparación',r:['Empanizado','Empapelado','Crema de chipotle','Al ajillo']}]],['Parrillada argentina','','Chorizo argentino y chistorra'],['Carne asada']]},
+{h:'Menú especial',p:197,c:1,g:[PT,ST,EXT],s:T3,n:'Elige tu platillo fuerte:',i:[['Hamburguesa Prime','','Pan brioche, 170 g de jugosa carne prime con queso amarillo, tocino y cebolla caramelizada, con papas a la francesa'],['Tampiqueña de arrachera','','150 g de jugosa arrachera con 2 dobladitas bañadas en la salsa que prefieras, papas a la francesa y guacamole',[SALT]]]}]},
 {id:'car',tab:'A la carta',side:'Lado C',sub:'Antojos y especialidades',cat:1,b:[
 {h:'Hamburguesas',i:[['Hamburguesa Prime',158,'Pan brioche, 170 g de jugosa carne prime con queso amarillo, tocino y cebolla caramelizada, con papas a la francesa'],['Cheese Burger',174,'Pan brioche, 170 g de carne prime, deep de quesos y tocino crujiente']]},
 {h:'Tortas',n:'Agrega queso gratinado por $25.',g:[gx('Queso gratinado',25)],i:[['Jamón',73],['Milanesa',83],['Pechuga empanizada',83],['Salchicha',73],['Huevo',73],['Cubana',88],['Hawaiana',77]]},
@@ -296,7 +301,7 @@ D.forEach((s,k)=>{
   const tg=b.tags?`<ul class="tag">${b.tags.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
   const bc=b.p&&!b.c?`<div class="row">${ctl(id,b.h,b.p,bg,b.inc)}</div>`:'';
   const li=b.i?`<ul>${b.i.map((i,j)=>{const v=i[1]===''||i[1]==null?(b.c?b.p:0):i[1];return `<li><span>${i[0]}${i[2]?`<small>${i[2]}</small>`:''}</span><span class="l"></span><b>${b.c?'':m(i[1])}</b>${v?ctl(id+'.'+j,nm(i[0]),v,[...(i[3]||[]),...bg],b.inc):''}</li>`}).join('')}</ul>`:'';
-  return `<div class="blk ${b.cls||''}"><h3><span>${b.h}</span><em>${m(b.p)}</em></h3>${b.n?`<p class="n">${b.n}</p>`:''}${tg}${bc}${li}</div>`}).join('')+'</div>';
+  return `<div class="blk ${b.cls||''}"><h3><span>${b.h}</span><em>${m(b.p)}</em></h3>${b.s?`<p class="s">${b.s}</p>`:''}${b.n?`<p class="n">${b.n}</p>`:''}${tg}${bc}${li}</div>`}).join('')+'</div>';
  pan.append(p);t.onclick=()=>{show(k);$('#carta').scrollIntoView()};
 });
 function show(k){D.forEach((s,i)=>{$('#p'+s.id).hidden=i!==k;$('#t'+s.id).setAttribute('aria-selected',i===k)})}
@@ -308,6 +313,7 @@ D.forEach((s,k)=>{if(!s.cat)return;const p=$('#p'+s.id),bl=[...p.querySelectorAl
 /* elegir opciones de un platillo */
 let O=null;
 const on=x=>Array.isArray(x)?x[0]:x,od=x=>Array.isArray(x)?x[1]:0,ls=g=>g.r||g.o;
+const vis=g=>{if(!g.w)return true;const i=O.t.g.findIndex(x=>x.t==g.w[0]);return i>=0&&O.r[i]!=null&&on(ls(O.t.g[i])[O.r[i]])==g.w[1]};
 function openOpt(k){
  const t=T[k];O={k,t,r:{},x:{},q:1};
  $('#ot').textContent=t.n;$('#opr').textContent='$'+t.p;
@@ -317,7 +323,8 @@ function openOpt(k){
  $('#oq').textContent=1;calc();$('#od').showModal();$('#od').scrollTop=0}
 function calc(){
  const t=O.t;let ex=0;const miss=[];
- t.g.forEach((g,gi)=>{if(ls(g)){if(O.r[gi]==null){if(g.r)miss.push(g.t.toLowerCase())}else ex+=od(ls(g)[O.r[gi]])}else Object.keys(O.x[gi]||{}).forEach(j=>{if(O.x[gi][j])ex+=g.x[j][1]})});
+ qa('#og .grp').forEach(f=>{const gi=f.dataset.g,v=vis(t.g[gi]);f.hidden=!v;if(!v&&O.x[gi]){delete O.x[gi];f.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',false))}});
+ t.g.forEach((g,gi)=>{if(!vis(g))return;if(ls(g)){if(O.r[gi]==null){if(g.r)miss.push(g.t.toLowerCase())}else ex+=od(ls(g)[O.r[gi]])}else Object.keys(O.x[gi]||{}).forEach(j=>{if(O.x[gi][j])ex+=g.x[j][1]})});
  O.unit=t.p+ex;O.miss=miss;
  const b=$('#oadd');b.disabled=!!miss.length;
  b.textContent=miss.length?'Falta elegir: '+miss.join(', '):'Agregar · $'+O.unit*O.q}
@@ -331,7 +338,7 @@ $('#ou').onclick=()=>{if(O.q<20){O.q++;$('#oq').textContent=O.q;calc()}};
 $('#oadd').onclick=()=>{if(O.miss.length)return;
  const t=O.t,d=[],sig=[];
  t.g.forEach((g,gi)=>{if(ls(g)){if(O.r[gi]!=null){const o=ls(g)[O.r[gi]];d.push(g.t+': '+on(o)+(od(o)?' (+$'+od(o)+')':''));sig.push(gi+':'+O.r[gi])}}
-  else Object.keys(O.x[gi]||{}).filter(j=>O.x[gi][j]).forEach(j=>{d.push('Extra: '+g.x[j][0]+' (+$'+g.x[j][1]+')');sig.push('x'+gi+'_'+j)})});
+  else if(vis(g))Object.keys(O.x[gi]||{}).filter(j=>O.x[gi][j]).forEach(j=>{d.push('Extra: '+g.x[j][0]+' (+$'+g.x[j][1]+')');sig.push('x'+gi+'_'+j)})});
  const key=O.k+'#'+sig.join(',');T[key]={n:t.n,p:O.unit,d,inc:t.inc};
  C[key]=(C[key]||0)+O.q;$('#od').close();paint(true)};
 $('#ox').onclick=()=>$('#od').close();
