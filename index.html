@@ -227,8 +227,9 @@ dialog .chips button[aria-checked=true]{background:var(--brass);color:#17201b;bo
  <label id="mesa" hidden>Número de mesa <span style="opacity:.7">(opcional)</span><input id="mn" inputmode="numeric" maxlength="3" placeholder="Ej. 4"></label>
  <fieldset class="grp"><legend>Ajustes para todo el pedido<small>Opcional</small></legend><div class="chips" id="qn"><button type="button" role="checkbox" aria-checked="false">Sin cebolla</button><button type="button" role="checkbox" aria-checked="false">Sin picante</button><button type="button" role="checkbox" aria-checked="false">Sin jitomate</button><button type="button" role="checkbox" aria-checked="false">Sin cilantro</button></div></fieldset>
  <label>¿Algo más? <span style="opacity:.7">(opcional)</span><textarea id="nt" rows="2" placeholder="Solo si necesitas aclarar algo"></textarea></label>
- <a id="wa" class="btn go" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido por WhatsApp</a>
- <p class="fine" id="fine">Se abre WhatsApp con tu pedido ya escrito, solo toca enviar.</p>
+ <button id="cf" class="btn go" type="button" aria-disabled="true" style="width:100%;border:0;cursor:pointer">Confirmar pedido</button>
+ <a id="wa" class="btn go" target="_blank" rel="noopener" aria-disabled="true" hidden>Mejor enviarlo por WhatsApp</a>
+ <p class="fine" id="fine">Tu pedido llega directo a la cocina.</p>
  <button id="clr" class="clr" type="button">Vaciar pedido</button>
 </div></dialog>
 
@@ -239,9 +240,12 @@ dialog .chips button[aria-checked=true]{background:var(--brass);color:#17201b;bo
  <div class="act"><span class="qs"><button id="om" type="button" aria-label="Quitar uno">−</button><output id="oq">1</output><button id="ou" type="button" aria-label="Uno más">+</button></span><button id="oadd" class="btn go" type="button"></button></div>
 </div></dialog>
 
+<dialog id="ok"><div class="in"><div class="hd"><h2>¡Listo, ya lo tenemos!</h2></div><p>Tu pedido <b id="okf"></b> ya llegó a la cocina. Lo preparamos al momento, gracias por la espera.</p><button id="okb" class="btn go" type="button" style="width:100%;border:0;cursor:pointer">Entendido</button></div></dialog>
+
 <script>
 const WA='525569395408',TELT='55 6939 5408',ADDR='Av. 1° de Mayo, Manzana 031, San Lorenzo, 54000 Tlalnepantla, Estado de México',MAP='https://share.google/jo8pHwcm10a6oHSkU',IG='https://www.instagram.com/elpatio_rest',
-FINE='Se abre WhatsApp con tu pedido ya escrito, solo toca enviar.';
+DB_URL='', /* pega aquí la URL de tu Firebase Realtime Database; vacío = modo prueba */
+FINE='Tu pedido llega directo a la cocina.';
 /* grupos: r = elige una (obligatorio) · x = extras opcionales con precio */
 const SAL={t:'Salsa',r:['Verde','Ranchera','Mole']},
 ENC={t:'Salsa',r:['Verdes','Rojas','Enmoladas']},
@@ -354,7 +358,7 @@ function renderBv(){
  f.querySelector('.rows').innerHTML=ks.map(i=>{const n=Math.min(PEOPLE,u[i]),d=INC[i];
   return `<p class="inc"><b>${d.t}${n>1?' (×'+n+')':''}:</b> ${d.items.join(', ')}${d.ch?' y '+d.ch.join(' o ').toLowerCase():''}.</p>`
   +(d.ch?Array.from({length:n},(_,j)=>`<div class="bvr"><span>${n>1?'Bebida '+(j+1):'Tu bebida'}</span><div class="chips" role="radiogroup" aria-label="Bebida ${j+1}">${d.ch.map(x=>`<button type="button" role="radio" aria-checked="${BV[j]==x}" data-i="${j}" data-v="${x}">${x}</button>`).join('')}</div></div>`).join(''):'')}).join('')}
-function link(){const ks=Object.keys(C),a=$('#wa'),sv=$('#sv [aria-checked=true]'),n=$('#nm').value.trim(),f=$('#fine'),miss=[];
+function link0(){const ks=Object.keys(C),a=$('#wa'),sv=$('#sv [aria-checked=true]'),n=$('#nm').value.trim(),f=$('#fine'),miss=[];
  if([...BV].some(x=>!x))miss.push('la bebida incluida');if(!sv)miss.push('cómo lo quieres');if(!n)miss.push('tu nombre');
  if(!ks.length||miss.length){a.removeAttribute('href');a.setAttribute('aria-disabled','true');f.textContent=miss.length?'Falta: '+miss.join(' y '):FINE;return}
  let t='Hola El Patio, quiero hacer un pedido:\n\n'+ks.map(k=>`• ${C[k]} × ${T[k].n} — $${C[k]*T[k].p}`+(T[k].d?T[k].d.map(x=>'\n    '+x).join(''):'')).join('\n')+'\n\nTotal: '+$('#tot').textContent+'\n';
@@ -389,6 +393,25 @@ $('#pp').onclick=()=>{if(PEOPLE<20){PEOPLE++;$('#pn').textContent=PEOPLE;paint()
 $('#bv').onclick=e=>{const b=e.target.closest('button');if(!b)return;BV[+b.dataset.i]=b.dataset.v;renderBv();link()};
 $('#nm').oninput=$('#mn').oninput=$('#nt').oninput=link;
 
+/* enviar a cocina */
+function link(){link0();$('#cf').setAttribute('aria-disabled',$('#wa').hasAttribute('aria-disabled'))}
+function pedido(){const ks=Object.keys(C),sv=$('#sv [aria-checked=true]'),u=incU(),aqui=sv.dataset.v=='Comer aquí';
+ return{folio:Date.now().toString(36).slice(-4).toUpperCase(),ts:Date.now(),estado:'pendiente',nombre:$('#nm').value.trim(),servicio:sv.dataset.v,mesa:aqui?$('#mn').value.trim():'',personas:PEOPLE,
+  items:ks.map(k=>({n:T[k].n,q:C[k],p:T[k].p,d:T[k].d||[]})),
+  incluido:Object.keys(u).map(i=>{const n=Math.min(PEOPLE,u[i]),d=INC[i];return{t:d.t,q:n,items:d.items,bebidas:d.ch?[...BV]:[]}}),
+  ajustes:[...qa('#qn [aria-checked=true]')].map(x=>x.textContent),notas:$('#nt').value.trim(),total:ks.reduce((a,k)=>a+C[k]*T[k].p,0)}}
+async function enviar(o){
+ if(DB_URL){const r=await fetch(DB_URL+'/pedidos.json',{method:'POST',body:JSON.stringify(o)});if(!r.ok)throw 0}
+ else{const L=JSON.parse(localStorage.getItem('patio_pedidos')||'{}');L['L'+Date.now()]=o;localStorage.setItem('patio_pedidos',JSON.stringify(L))}}
+function limpiar(){Object.keys(C).forEach(k=>delete C[k]);BV.length=0;PEOPLE=1;$('#pn').textContent=1;
+ $('#nm').value=$('#mn').value=$('#nt').value='';qa('#sv button,#qn button').forEach(b=>b.setAttribute('aria-checked',false));$('#mesa').hidden=true;$('#wa').hidden=true;paint()}
+$('#cf').onclick=async()=>{const b=$('#cf');if(b.getAttribute('aria-disabled')=='true'||b.dataset.busy)return;
+ b.dataset.busy=1;b.textContent='Enviando…';const o=pedido();
+ try{await enviar(o);limpiar();$('#okf').textContent='#'+o.folio;$('#ok').showModal()}
+ catch{$('#fine').textContent='No pudimos enviarlo. Intenta otra vez o mándalo por WhatsApp.';$('#wa').hidden=false}
+ delete b.dataset.busy;b.textContent='Confirmar pedido'};
+$('#okb').onclick=()=>$('#ok').close();
+
 /* música */
 const au=$('#au');
 function tog(){au.paused?au.play().catch(()=>{}):au.pause()}
@@ -406,3 +429,4 @@ const f=$('#fall');for(let i=0;i<9;i++){const e=document.createElementNS('http:/
 </script>
 </body>
 </html>
+
