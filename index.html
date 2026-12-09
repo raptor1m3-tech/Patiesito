@@ -7,6 +7,7 @@
 <title>El Patio, cocina de casa desde 1999</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
+.blk .s .st{display:block;margin:.55rem 0 .15rem;color:var(--ink)}.blk .s .st i{font-style:normal;color:var(--mute)}.blk .s .opts{display:block;margin:0 0 .2rem .1rem;padding-left:.8rem;border-left:1px solid var(--line)}.blk .s .opt{display:block;color:var(--ink)}.blk .s .opt small{display:block;color:var(--mute);font-size:.86rem}.blk .s .or{display:block;color:var(--mute);font-size:.82rem;font-style:italic;margin:.1rem 0}.blk .up{margin:.1rem 0 .5rem;color:var(--mute);font-size:.92rem}.blk .up b{color:var(--ink);font-weight:500}.bvr .chips{display:flex;flex-wrap:wrap;gap:.5rem}
 :root{--bg:#141b17;--bg2:#1b251f;--ink:#ebe5d4;--mute:#a9b3a2;--sage:#8fa58a;--brass:#c8a96b;--line:rgba(200,169,107,.35);
 --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Jost","Helvetica Neue",Arial,sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -227,9 +228,8 @@ dialog .chips button[aria-checked=true]{background:var(--brass);color:#17201b;bo
  <label id="mesa" hidden>Número de mesa <span style="opacity:.7">(opcional)</span><input id="mn" inputmode="numeric" maxlength="3" placeholder="Ej. 4"></label>
  <fieldset class="grp"><legend>Ajustes para todo el pedido<small>Opcional</small></legend><div class="chips" id="qn"><button type="button" role="checkbox" aria-checked="false">Sin cebolla</button><button type="button" role="checkbox" aria-checked="false">Sin picante</button><button type="button" role="checkbox" aria-checked="false">Sin jitomate</button><button type="button" role="checkbox" aria-checked="false">Sin cilantro</button></div></fieldset>
  <label>¿Algo más? <span style="opacity:.7">(opcional)</span><textarea id="nt" rows="2" placeholder="Solo si necesitas aclarar algo"></textarea></label>
- <button id="cf" class="btn go" type="button" aria-disabled="true" style="width:100%;border:0;cursor:pointer">Confirmar pedido</button>
- <a id="wa" class="btn go" target="_blank" rel="noopener" aria-disabled="true" hidden>Mejor enviarlo por WhatsApp</a>
- <p class="fine" id="fine">Tu pedido llega directo a la cocina.</p>
+ <a id="wa" class="btn go" target="_blank" rel="noopener" aria-disabled="true" style="width:100%;text-align:center;display:block;box-sizing:border-box">Enviar pedido por WhatsApp</a>
+ <p class="fine" id="fine">Se abre WhatsApp con tu pedido listo; solo toca enviar.</p>
  <button id="clr" class="clr" type="button">Vaciar pedido</button>
 </div></dialog>
 
@@ -240,12 +240,10 @@ dialog .chips button[aria-checked=true]{background:var(--brass);color:#17201b;bo
  <div class="act"><span class="qs"><button id="om" type="button" aria-label="Quitar uno">−</button><output id="oq">1</output><button id="ou" type="button" aria-label="Uno más">+</button></span><button id="oadd" class="btn go" type="button"></button></div>
 </div></dialog>
 
-<dialog id="ok"><div class="in"><div class="hd"><h2>¡Listo, ya lo tenemos!</h2></div><p>Tu pedido <b id="okf"></b> ya llegó a la cocina. Lo preparamos al momento, gracias por la espera.</p><button id="okb" class="btn go" type="button" style="width:100%;border:0;cursor:pointer">Entendido</button></div></dialog>
 
 <script>
 const WA='525569395408',TELT='55 6939 5408',ADDR='Av. 1° de Mayo, Manzana 031, San Lorenzo, 54000 Tlalnepantla, Estado de México',MAP='https://share.google/jo8pHwcm10a6oHSkU',IG='https://www.instagram.com/elpatio_rest',
-DB_URL='', /* pega aquí la URL de tu Firebase Realtime Database; vacío = modo prueba */
-FINE='Tu pedido llega directo a la cocina.';
+FINE='Se abre WhatsApp con tu pedido listo; solo toca enviar.';
 /* grupos: r = elige una (obligatorio) · x = extras opcionales con precio */
 const SAL={t:'Salsa',r:['Verde','Ranchera','Mole']},
 ENC={t:'Salsa',r:['Verdes','Rojas','Enmoladas']},
@@ -259,7 +257,7 @@ MAL={t:'Sabor',r:['Chocolate','Vainilla','Fresa']},
 LIC={t:'Sabor',r:['Fresa','Nuez','Avena','Plátano','Chocolate']},
 HUE={t:'Tus huevos',r:['Salchicha','Chorizo','Rancheros','Divorciados','Al albañil','A la mexicana','Jamón','Tocino']},
 EXT={t:'Extra con arroz',x:[['Plátano',14],['Huevo',14]],w:['Segundo tiempo','Arroz']},
-T3='<b>Primer tiempo:</b> Consomé o sopa del día<br><b>Segundo tiempo:</b> a elegir<br>· Pasta: quesos, boloñesa, al burro o pesto<br>· Arroz<br>· Agrega plátano o huevo por $14 (solo con arroz)',
+T3='<span class="st"><b>1 · Primer tiempo</b> <i>— elige uno</i></span><span class="opts"><span class="opt">Consomé</span><span class="or">o</span><span class="opt">Sopa del día</span></span><span class="st"><b>2 · Segundo tiempo</b> <i>— elige uno</i></span><span class="opts"><span class="opt">Pasta<small>Quesos, pesto, al burro o boloñesa</small></span><span class="or">o</span><span class="opt">Arroz<small>Puedes agregar plátano o huevo por $14</small></span></span>',
 gx=(n,p)=>({t:'Extras',x:[[n,p]]});
 const P3=0; /* precio extra del tercer tiempo, si lo cobran: cámbialo aquí */
 const G3={t:'Tercer tiempo (guisado del día)',o:[['Pollo en mole verde',P3],['Pollo en mole rojo',P3],['Cochinita pibil',P3],['Enmoladas (3 pz)',P3],['Tacos dorados (3 pz)',P3],['Enchiladas verdes (3 pz)',P3],['Enchiladas suizas (3 pz)',P3+24]]};
@@ -274,10 +272,10 @@ const D=[
 {h:'Enchiladas rellenas de pollo',p:144,inc:'des',g:[ENC,gx('Gratinadas',24)],n:'Verdes, rojas o enmoladas. Gratinadas por $24 más.'},
 {h:'Molletes de queso (2 pz)',p:132,inc:'des',n:'Pan crujiente con mezcla de quesos gratinados. Con:',i:[['Jamón',148],['Chorizo',148],['Tocino',158],['Pechuga asada',168],['Pechuga empanizada',178],['Milanesa',178],['Molletes El Patio',165,'Gouda, mozzarella y parmesano con tocino crujiente y rebanadas de aguacate']]}]},
 {id:'com',tab:'Menú 3 tiempos',side:'Lado B',sub:'Menús de 3 tiempos',b:[
-{h:'Menú de El Patio',p:135,inc:'men',g:[PT,ST,G3,EXT],s:T3,n:'Incluye vaso de agua y plato de frijoles refritos. Si quieres, agrégale tu tercer tiempo (guisado del día).'},
+{h:'Menú de El Patio',p:135,inc:'men',g:[PT,ST,G3,EXT],u:'<b>Incluye:</b> vaso de agua y plato de frijoles refritos',s:T3},
 {h:'Tercer tiempo',n:'Pregunta por el guisado del día. Lo eliges al pedir el Menú de El Patio.',tags:['Pollo en mole verde','Pollo en mole rojo','Cochinita pibil','Enmoladas (3 pz)','Tacos dorados (3 pz)','Enchiladas verdes (3 pz)','Hazlas suizas por $24 más']},
-{h:'Menú ejecutivo',p:173,c:1,g:[GUA,PT,ST,EXT],s:T3,n:'Incluye guarnición de ensalada y papas a la francesa o vegetales. Elige tu platillo fuerte:',i:[['Pechuga a la plancha'],['Pechuga empanizada'],['Pescaditos fritos (2 pz)'],['Milanesa de res'],['Filete de pescado','','Empanizado, empapelado, crema de chipotle o al ajillo',[{t:'Preparación',r:['Empanizado','Empapelado','Crema de chipotle','Al ajillo']}]],['Parrillada argentina','','Chorizo argentino y chistorra'],['Carne asada']]},
-{h:'Menú especial',p:197,c:1,g:[PT,ST,EXT],s:T3,n:'Elige tu platillo fuerte:',i:[['Hamburguesa Prime','','Pan brioche, 170 g de jugosa carne prime con queso amarillo, tocino y cebolla caramelizada, con papas a la francesa'],['Tampiqueña de arrachera','','150 g de jugosa arrachera con 2 dobladitas bañadas en la salsa que prefieras, papas a la francesa y guacamole',[SALT]]]}]},
+{h:'Menú ejecutivo',p:173,c:1,inc:'men',u:'<b>Incluye:</b> vaso de agua y plato de frijoles refritos',g:[GUA,PT,ST,EXT],s:T3,n:'Incluye guarnición de ensalada y papas a la francesa o vegetales. Elige tu platillo fuerte:',i:[['Pechuga a la plancha'],['Pechuga empanizada'],['Pescaditos fritos (2 pz)'],['Milanesa de res'],['Filete de pescado','','Empanizado, empapelado, crema de chipotle o al ajillo',[{t:'Preparación',r:['Empanizado','Empapelado','Crema de chipotle','Al ajillo']}]],['Parrillada argentina','','Chorizo argentino y chistorra'],['Carne asada']]},
+{h:'Menú especial',p:197,c:1,inc:'men',u:'<b>Incluye:</b> vaso de agua y plato de frijoles refritos',g:[PT,ST,EXT],s:T3,n:'Elige tu platillo fuerte:',i:[['Hamburguesa Prime','','Pan brioche, 170 g de jugosa carne prime con queso amarillo, tocino y cebolla caramelizada, con papas a la francesa'],['Tampiqueña de arrachera','','150 g de jugosa arrachera con 2 dobladitas bañadas en la salsa que prefieras, papas a la francesa y guacamole',[SALT]]]}]},
 {id:'car',tab:'A la carta',side:'Lado C',sub:'Antojos y especialidades',cat:1,b:[
 {h:'Hamburguesas',i:[['Hamburguesa Prime',158,'Pan brioche, 170 g de jugosa carne prime con queso amarillo, tocino y cebolla caramelizada, con papas a la francesa'],['Cheese Burger',174,'Pan brioche, 170 g de carne prime, deep de quesos y tocino crujiente']]},
 {h:'Tortas',n:'Agrega queso gratinado por $25.',g:[gx('Queso gratinado',25)],i:[['Jamón',73],['Milanesa',83],['Pechuga empanizada',83],['Salchicha',73],['Huevo',73],['Cubana',88],['Hawaiana',77]]},
@@ -305,7 +303,7 @@ D.forEach((s,k)=>{
   const tg=b.tags?`<ul class="tag">${b.tags.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
   const bc=b.p&&!b.c?`<div class="row">${ctl(id,b.h,b.p,bg,b.inc)}</div>`:'';
   const li=b.i?`<ul>${b.i.map((i,j)=>{const v=i[1]===''||i[1]==null?(b.c?b.p:0):i[1];return `<li><span>${i[0]}${i[2]?`<small>${i[2]}</small>`:''}</span><span class="l"></span><b>${b.c?'':m(i[1])}</b>${v?ctl(id+'.'+j,nm(i[0]),v,[...(i[3]||[]),...bg],b.inc):''}</li>`}).join('')}</ul>`:'';
-  return `<div class="blk ${b.cls||''}"><h3><span>${b.h}</span><em>${m(b.p)}</em></h3>${b.s?`<p class="s">${b.s}</p>`:''}${b.n?`<p class="n">${b.n}</p>`:''}${tg}${bc}${li}</div>`}).join('')+'</div>';
+  return `<div class="blk ${b.cls||''}"><h3><span>${b.h}</span><em>${m(b.p)}</em></h3>${b.u?`<p class="up">${b.u}</p>`:''}${b.s?`<p class="s">${b.s}</p>`:''}${b.n?`<p class="n">${b.n}</p>`:''}${tg}${bc}${li}</div>`}).join('')+'</div>';
  pan.append(p);t.onclick=()=>{show(k);$('#carta').scrollIntoView()};
 });
 function show(k){D.forEach((s,i)=>{$('#p'+s.id).hidden=i!==k;$('#t'+s.id).setAttribute('aria-selected',i===k)})}
@@ -349,13 +347,15 @@ $('#ox').onclick=()=>$('#od').close();
 $('#od').onclick=e=>{if(e.target.id=='od')$('#od').close()};
 
 /* pedido */
-let PEOPLE=1,BV=[];
+let PEOPLE=1,BV=[],MV=[];
+const mvn=j=>{MV[j]=MV[j]||{a:1,f:1};return MV[j]},mvTxt=j=>{const m=mvn(j),x=[];if(m.a)x.push('vaso de agua');if(m.f)x.push('frijoles refritos');return x.length?x.join(' y '):'sin agua ni frijoles'};
 function incU(){const u={};Object.keys(C).forEach(k=>{const i=T[k].inc;if(i)u[i]=(u[i]||0)+C[k]});return u}
-function incMsg(){const u=incU();return Object.keys(u).map(i=>{const n=Math.min(PEOPLE,u[i]),d=INC[i];return '\nIncluido '+d.m+' ('+n+'): '+d.items.join(', ')+(d.ch?'\nBebidas incluidas: '+[...BV].join(', '):'')}).join('')}
+function incMsg(){const u=incU();return Object.keys(u).map(i=>{const n=Math.min(PEOPLE,u[i]),d=INC[i];return '\nIncluido '+d.m+' ('+n+'): '+(i=='men'?Array.from({length:n},(_,j)=>'\n  '+(n>1?'Persona '+(j+1)+': ':'')+mvTxt(j)).join(''):d.items.join(', '))+(d.ch?'\nBebidas incluidas: '+[...BV].join(', '):'')}).join('')}
 function renderBv(){
  const u=incU(),ks=Object.keys(u),f=$('#bv');
  BV.length=Math.min(PEOPLE,u.des||0);f.hidden=!ks.length;
  f.querySelector('.rows').innerHTML=ks.map(i=>{const n=Math.min(PEOPLE,u[i]),d=INC[i];
+  if(i=='men')return `<p class="inc"><b>${d.t}:</b> ya va incluido, sin costo. Toca para elegir qué quiere llevar${n>1?' cada persona':''}.</p>`+Array.from({length:n},(_,j)=>{const m=mvn(j);return `<div class="bvr"><span>${n>1?'Persona '+(j+1):'Tu menú'}</span><div class="chips" role="group" aria-label="Incluido persona ${j+1}"><button type="button" role="checkbox" aria-checked="${!!m.a}" data-i="${j}" data-m="a">${m.a?'✓ ':''}Vaso de agua</button><button type="button" role="checkbox" aria-checked="${!!m.f}" data-i="${j}" data-m="f">${m.f?'✓ ':''}Frijoles refritos</button></div></div>`}).join('');
   return `<p class="inc"><b>${d.t}${n>1?' (×'+n+')':''}:</b> ${d.items.join(', ')}${d.ch?' y '+d.ch.join(' o ').toLowerCase():''}.</p>`
   +(d.ch?Array.from({length:n},(_,j)=>`<div class="bvr"><span>${n>1?'Bebida '+(j+1):'Tu bebida'}</span><div class="chips" role="radiogroup" aria-label="Bebida ${j+1}">${d.ch.map(x=>`<button type="button" role="radio" aria-checked="${BV[j]==x}" data-i="${j}" data-v="${x}">${x}</button>`).join('')}</div></div>`).join(''):'')}).join('')}
 function link0(){const ks=Object.keys(C),a=$('#wa'),sv=$('#sv [aria-checked=true]'),n=$('#nm').value.trim(),f=$('#fine'),miss=[];
@@ -390,27 +390,11 @@ $('#sv').onclick=e=>{const b=e.target.closest('button');if(!b)return;qa('#sv but
 $('#qn').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-checked',b.getAttribute('aria-checked')!='true');link()};
 $('#pm').onclick=()=>{if(PEOPLE>1){PEOPLE--;$('#pn').textContent=PEOPLE;paint()}};
 $('#pp').onclick=()=>{if(PEOPLE<20){PEOPLE++;$('#pn').textContent=PEOPLE;paint()}};
-$('#bv').onclick=e=>{const b=e.target.closest('button');if(!b)return;BV[+b.dataset.i]=b.dataset.v;renderBv();link()};
+$('#bv').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){const m=mvn(+b.dataset.i);m[b.dataset.m]=m[b.dataset.m]?0:1;renderBv();link();return}BV[+b.dataset.i]=b.dataset.v;renderBv();link()};
 $('#nm').oninput=$('#mn').oninput=$('#nt').oninput=link;
 
-/* enviar a cocina */
-function link(){link0();$('#cf').setAttribute('aria-disabled',$('#wa').hasAttribute('aria-disabled'))}
-function pedido(){const ks=Object.keys(C),sv=$('#sv [aria-checked=true]'),u=incU(),aqui=sv.dataset.v=='Comer aquí';
- return{folio:Date.now().toString(36).slice(-4).toUpperCase(),ts:Date.now(),estado:'pendiente',nombre:$('#nm').value.trim(),servicio:sv.dataset.v,mesa:aqui?$('#mn').value.trim():'',personas:PEOPLE,
-  items:ks.map(k=>({n:T[k].n,q:C[k],p:T[k].p,d:T[k].d||[]})),
-  incluido:Object.keys(u).map(i=>{const n=Math.min(PEOPLE,u[i]),d=INC[i];return{t:d.t,q:n,items:d.items,bebidas:d.ch?[...BV]:[]}}),
-  ajustes:[...qa('#qn [aria-checked=true]')].map(x=>x.textContent),notas:$('#nt').value.trim(),total:ks.reduce((a,k)=>a+C[k]*T[k].p,0)}}
-async function enviar(o){
- if(DB_URL){const r=await fetch(DB_URL+'/pedidos.json',{method:'POST',body:JSON.stringify(o)});if(!r.ok)throw 0}
- else{const L=JSON.parse(localStorage.getItem('patio_pedidos')||'{}');L['L'+Date.now()]=o;localStorage.setItem('patio_pedidos',JSON.stringify(L))}}
-function limpiar(){Object.keys(C).forEach(k=>delete C[k]);BV.length=0;PEOPLE=1;$('#pn').textContent=1;
- $('#nm').value=$('#mn').value=$('#nt').value='';qa('#sv button,#qn button').forEach(b=>b.setAttribute('aria-checked',false));$('#mesa').hidden=true;$('#wa').hidden=true;paint()}
-$('#cf').onclick=async()=>{const b=$('#cf');if(b.getAttribute('aria-disabled')=='true'||b.dataset.busy)return;
- b.dataset.busy=1;b.textContent='Enviando…';const o=pedido();
- try{await enviar(o);limpiar();$('#okf').textContent='#'+o.folio;$('#ok').showModal()}
- catch{$('#fine').textContent='No pudimos enviarlo. Intenta otra vez o mándalo por WhatsApp.';$('#wa').hidden=false}
- delete b.dataset.busy;b.textContent='Confirmar pedido'};
-$('#okb').onclick=()=>$('#ok').close();
+function link(){link0()}
+$('#wa').onclick=()=>{setTimeout(()=>{if($('#dr').open)$('#dr').close()},300)};
 
 /* música */
 const au=$('#au');
@@ -429,4 +413,3 @@ const f=$('#fall');for(let i=0;i<9;i++){const e=document.createElementNS('http:/
 </script>
 </body>
 </html>
-
