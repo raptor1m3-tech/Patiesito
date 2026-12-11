@@ -168,6 +168,79 @@ dialog .chips button[aria-checked=true]{background:var(--brass);color:#17201b;bo
 .bvr>span{color:var(--mute);font-size:.92rem}
 .inc{margin:.1rem 0 .7rem;font-size:.92rem;color:var(--mute)}
 .inc b{color:var(--ink);font-weight:500}
+
+/* ===== personas, resumen, navideño ===== */
+#who{padding-top:0;padding-bottom:.6rem;align-items:center}
+#who .wl{flex:none;color:var(--mute);font-size:.88rem;margin-right:.2rem}
+.wp{flex:none;background:none;border:1px solid var(--line);color:var(--mute);font:400 .92rem var(--sans);padding:.3rem .9rem;border-radius:999px;cursor:pointer}
+.wp[aria-pressed=true]{background:var(--brass);color:#17201b;border-color:var(--brass);font-weight:500}
+.wp em{font-style:normal;margin-left:.45rem;font-size:.78rem;opacity:.85}
+.wp.add{border-style:dashed;color:var(--ink)}
+nav button.nvt{color:#f3dc9a;border-color:rgba(200,169,107,.6);background:linear-gradient(120deg,rgba(166,58,50,.4),rgba(74,90,44,.4))}
+nav button.nvt[aria-selected=true]{color:#fff;background:linear-gradient(120deg,#a63a32,#6f2620);border-color:#e3c377;box-shadow:0 0 16px rgba(227,195,119,.5)}
+#tt{position:fixed;z-index:11;left:0;right:0;margin:0 auto;bottom:calc(8.4rem + env(safe-area-inset-bottom,0px));width:min(520px,calc(100% - 1.6rem));display:flex;gap:.8rem;align-items:center;justify-content:space-between;background:var(--bg2);border:1px solid var(--brass);border-radius:16px;padding:.7rem .9rem;box-shadow:0 12px 30px rgba(0,0,0,.5);font-size:.92rem;line-height:1.35}
+#tt button{flex:none;background:var(--brass);color:#17201b;border:0;border-radius:999px;padding:.5rem 1rem;font:500 .9rem var(--sans);cursor:pointer}
+.gn{margin:0 0 .6rem;padding:.4rem .7rem;border-left:2px solid var(--brass);background:rgba(200,169,107,.08);color:var(--ink);font-size:.9rem}
+.blk li:has(.q.cfg){cursor:pointer}
+#dr{width:min(640px,100%)}
+#sum{margin:1rem 0 .6rem}
+#np{display:block;width:100%;margin:0 0 1.2rem}
+.pc{border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin:0 0 1rem;background:rgba(20,27,23,.35)}
+.ph{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.ph h3{font:600 1.55rem/1 var(--serif);margin:0;color:var(--brass)}
+.ph input.pn{flex:1;width:auto;min-width:8rem;margin:0;padding:.35rem .7rem;font-size:.9rem}
+.pc h4{font:500 .95rem var(--sans);color:var(--sage);margin:.9rem 0 .3rem;padding-bottom:.2rem;border-bottom:1px dotted var(--line)}
+.pdel,.ed,.rm{background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;font-size:.82rem;cursor:pointer;padding:.3rem .2rem}
+.pl{list-style:none;margin:0;padding:0}
+.pl>li{padding:.6rem 0;border-bottom:1px dotted var(--line)}
+.pl>li:last-child{border-bottom:0}
+.ln{display:flex;align-items:center;gap:.6rem}
+.ln b{flex:1;font-weight:500}
+.ln .q{flex:none}
+.pr{min-width:3.2rem;text-align:right;color:var(--brass)}
+.pz,.px{list-style:none;margin:.3rem 0 0;padding:0 0 0 .8rem;border-left:1px solid var(--line);font-size:.88rem}
+.pz li{color:var(--mute);margin:0;padding:0;background:none}
+.px li{display:flex;justify-content:space-between;gap:1rem;color:var(--ink);margin:0;padding:0;background:none}
+.px em,.pz em{font-style:normal;color:var(--brass)}
+.la{display:flex;gap:.8rem}
+.nvl li{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.nvl small{color:var(--mute);margin-right:.4rem}
+.nvl .rm{font-size:1.3rem;text-decoration:none}
+.sb{display:flex;justify-content:space-between;margin:.8rem 0 0;font-weight:500}
+.sb b{color:var(--brass);font-weight:500}
+#tx{margin:-.5rem 0 1rem;text-align:right}
+/* Menú Navideño */
+.nv{position:relative;max-width:760px;margin:0 auto;border-radius:20px;background:radial-gradient(ellipse at 50% 0,#fcf6e6,#efe3c5 72%);color:#2a2d1c;border:1px solid #c8a96b;box-shadow:0 0 0 6px rgba(200,169,107,.12),0 0 0 7px rgba(200,169,107,.5),0 30px 70px rgba(0,0,0,.55),0 0 90px rgba(200,169,107,.2);overflow:hidden;padding:4.4rem 1.3rem 3rem}
+.nv .lights path{stroke:rgba(74,90,44,.6)}
+.nv-d{position:absolute;inset:0;pointer-events:none;z-index:0}
+.sk{position:absolute;font-style:normal;color:#c39a3a;font-size:1.15rem;text-shadow:0 0 10px rgba(255,214,120,.95);animation:tw 2.2s ease-in-out infinite alternate}
+.nv-sp{position:absolute;bottom:-22px;width:130px;color:#4a5a2c;opacity:.9}
+.nv-sp.l{left:-30px;transform:rotate(62deg)}
+.nv-sp.r{right:-30px;transform:scaleX(-1) rotate(62deg)}
+.bb{position:absolute;left:46px;bottom:14px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff8de,#dcbf70 45%,#9b7a30);box-shadow:0 5px 10px rgba(0,0,0,.28)}
+.bb.s{left:14px;bottom:52px;width:36px;height:36px}
+.nv-in{position:relative;z-index:1}
+.nv-k{margin:0;text-align:center;color:#8a6a22;font:italic 400 1.15rem var(--serif)}
+.nv h2{font:italic 600 clamp(3rem,10vw,5rem)/1 var(--serif);color:#3f5226;text-align:center;margin:.1rem 0 .4rem}
+.nv-w{text-align:center;color:#55553f;margin:0 0 1.8rem;font-size:.95rem}
+.nv-w b{color:#a63a32;font-weight:500}
+.nc{margin:0 0 1.6rem}
+.nc h3{display:flex;align-items:center;gap:.8rem;margin:0 0 .75rem;font:500 .9rem var(--sans);letter-spacing:.26em;text-transform:uppercase}
+.nc h3::before,.nc h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#b8913f)}
+.nc h3::after{transform:scaleX(-1)}
+.nc h3 span{background:#4a5a2c;color:#f6efd9;border:1px solid #c8a96b;border-radius:999px;padding:.35rem 1.5rem;box-shadow:inset 0 0 0 2px rgba(0,0,0,.12)}
+.nd{display:grid;gap:.5rem}
+.nd button{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;min-height:3.1rem;text-align:left;background:rgba(255,255,255,.6);border:1px solid rgba(184,145,63,.65);border-radius:12px;padding:.6rem 1rem;color:#2a2d1c;font:600 1.18rem/1.25 var(--serif);cursor:pointer;transition:background .2s,box-shadow .2s,transform .15s}
+.nd button:hover{background:rgba(255,255,255,.9)}
+.nd button:active{transform:scale(.985)}
+.nd button small{display:block;font:italic 400 .92rem var(--serif);color:#5a5a44}
+.nd button i{flex:none;display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;border:1px solid rgba(184,145,63,.7);font-style:normal;font-size:.95rem;color:transparent}
+.nd button[aria-checked=true]{background:#4a5a2c;color:#f6efd9;border-color:#e3c377;box-shadow:0 0 16px rgba(227,195,119,.55)}
+.nd button[aria-checked=true] small{color:rgba(246,239,217,.82)}
+.nd button[aria-checked=true] i{background:#c8a96b;color:#2a2d1c;border-color:#c8a96b}
+.nv-f{text-align:center;color:#8a6a22;font:italic 400 1.2rem var(--serif);margin:2rem 0 0;position:relative;z-index:2}
+@media(max-width:760px){.nv{padding-top:4.2rem}.ph h3{font-size:1.35rem}.sk{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}}
 </style>
 </head>
 <body>
@@ -185,6 +258,7 @@ dialog .chips button[aria-checked=true]{background:var(--brass);color:#17201b;bo
    <div class="acts">
     <a class="btn" href="#carta">Ver la carta</a>
     <button class="btn" id="hp" type="button">♪ Poner el disco</button>
+    <button class="btn" id="hn" type="button">🎄 Menú Navideño</button>
    </div>
   </div>
   <div class="deck" aria-hidden="true">
@@ -195,8 +269,8 @@ dialog .chips button[aria-checked=true]{background:var(--brass);color:#17201b;bo
  </div>
 </header>
 
-<ol class="steps"><li><b>1</b>Elige tus platillos en la carta</li><li><b>2</b>Toca <i>+ Agregar</i> y escoge tus opciones</li><li><b>3</b>Pon tu nombre y envía por WhatsApp</li></ol>
-<nav id="carta"><div role="tablist" aria-label="Carta"></div></nav>
+<ol class="steps"><li><b>1</b>Elige tus platillos, persona por persona</li><li><b>2</b>Toca <i>+ Agregar</i> y escoge tus opciones</li><li><b>3</b>Pon tu nombre y envía por WhatsApp</li></ol>
+<nav id="carta"><div role="tablist" aria-label="Carta"></div><div id="who" aria-label="Persona que está pidiendo"></div></nav>
 <main class="menu" id="panels"></main>
 
 <section class="visit">
@@ -219,11 +293,13 @@ dialog .chips button[aria-checked=true]{background:var(--brass);color:#17201b;bo
 
 <dialog id="dr" aria-labelledby="dt"><div class="in">
  <div class="hd"><h2 id="dt">Tu pedido</h2><button id="x" type="button" aria-label="Cerrar">×</button></div>
- <ul id="lines"></ul>
+ <div id="sum"></div>
+ <button class="btn" id="np" type="button">+ Agregar otra persona</button>
  <div class="tl"><span>Total</span><b id="tot">$0</b></div>
- <div class="ppl"><span>¿Cuántas personas son?</span><span class="qs"><button id="pm" type="button" aria-label="Una persona menos">−</button><output id="pn">1</output><button id="pp" type="button" aria-label="Una persona más">+</button></span></div>
- <fieldset class="grp" id="bv" hidden><legend>Incluido en tu pedido<small>Uno por persona, no por platillo</small></legend><div class="rows"></div></fieldset>
- <fieldset class="grp"><legend>¿Cómo lo quieres?<small>Elige una</small></legend><div class="chips" id="sv" role="radiogroup" aria-label="Tipo de pedido"><button type="button" role="radio" aria-checked="false" data-v="Comer aquí">Comer aquí</button><button type="button" role="radio" aria-checked="false" data-v="Para llevar">Para llevar</button></div></fieldset>
+ <p class="fine" id="tx" hidden></p>
+ 
+ 
+ <fieldset class="grp"><legend>¿Cómo lo quieres?</legend><div class="chips" id="sv" role="radiogroup" aria-label="Tipo de pedido"><button type="button" role="radio" aria-checked="false" data-v="Comer aquí">Comer aquí</button><button type="button" role="radio" aria-checked="false" data-v="Para llevar">Para llevar</button></div></fieldset>
  <label>Tu nombre<input id="nm" autocomplete="given-name" placeholder="Ej. Rodrigo"></label>
  <label id="mesa" hidden>Número de mesa <span style="opacity:.7">(opcional)</span><input id="mn" inputmode="numeric" maxlength="3" placeholder="Ej. 4"></label>
  <fieldset class="grp"><legend>Ajustes para todo el pedido<small>Opcional</small></legend><div class="chips" id="qn"><button type="button" role="checkbox" aria-checked="false">Sin cebolla</button><button type="button" role="checkbox" aria-checked="false">Sin picante</button><button type="button" role="checkbox" aria-checked="false">Sin jitomate</button><button type="button" role="checkbox" aria-checked="false">Sin cilantro</button></div></fieldset>
@@ -241,14 +317,17 @@ dialog .chips button[aria-checked=true]{background:var(--brass);color:#17201b;bo
 </div></dialog>
 
 
+<div id="tt" hidden role="status" aria-live="polite"></div>
 <script>
 const WA='525569395408',TELT='55 6939 5408',ADDR='Av. 1° de Mayo, Manzana 031, San Lorenzo, 54000 Tlalnepantla, Estado de México',MAP='https://share.google/jo8pHwcm10a6oHSkU',IG='https://www.instagram.com/elpatio_rest',
 FINE='Se abre WhatsApp con tu pedido listo; solo toca enviar.';
 /* grupos: r = elige una (obligatorio) · x = extras opcionales con precio */
-const SAL={t:'Salsa',r:['Verde','Ranchera','Mole']},
+const SOPA_DIA=''/* escribe aquí la sopa de hoy, p. ej. 'Crema de elote' */,SOPA_CORTA=SOPA_DIA||'pregunta cuál es hoy',
+SOPA_NOTA=SOPA_DIA?'Sopa del día de hoy: '+SOPA_DIA:'¿Cuál es la sopa del día? Pregúntanos y la anotamos en tu pedido.',
+SAL={t:'Salsa',r:['Verde','Ranchera','Mole']},
 ENC={t:'Salsa',r:['Verdes','Rojas','Enmoladas']},
 SALT={t:'Salsa',r:['Verde','Roja','Mole']},
-PT={t:'Primer tiempo',r:['Consomé','Sopa del día']},
+PT={t:'Primer tiempo',r:['Consomé','Sopa del día'],note:SOPA_NOTA},
 ST={t:'Segundo tiempo',r:['Pasta de quesos','Pasta a la boloñesa','Pasta al burro','Pasta al pesto','Arroz']},
 GUA={t:'Acompañamiento',r:['Ensalada y papas a la francesa','Ensalada y vegetales']},
 TER={t:'Término',r:['Medio','Tres cuartos','Bien cocido']},
@@ -257,10 +336,11 @@ MAL={t:'Sabor',r:['Chocolate','Vainilla','Fresa']},
 LIC={t:'Sabor',r:['Fresa','Nuez','Avena','Plátano','Chocolate']},
 HUE={t:'Tus huevos',r:['Salchicha','Chorizo','Rancheros','Divorciados','Al albañil','A la mexicana','Jamón','Tocino']},
 EXT={t:'Extra con arroz',x:[['Plátano',14],['Huevo',14]],w:['Segundo tiempo','Arroz']},
-T3='<span class="st"><b>1 · Primer tiempo</b> <i>— elige uno</i></span><span class="opts"><span class="opt">Consomé</span><span class="or">o</span><span class="opt">Sopa del día</span></span><span class="st"><b>2 · Segundo tiempo</b> <i>— elige uno</i></span><span class="opts"><span class="opt">Pasta<small>Quesos, pesto, al burro o boloñesa</small></span><span class="or">o</span><span class="opt">Arroz<small>Puedes agregar plátano o huevo por $14</small></span></span>',
+T3='<span class="st"><b>1 · Primer tiempo</b></span><span class="opts"><span class="opt">Consomé</span><span class="or">o</span><span class="opt">Sopa del día<small>'+SOPA_CORTA+'</small></span></span><span class="st"><b>2 · Segundo tiempo</b></span><span class="opts"><span class="opt">Pasta<small>Quesos, pesto, al burro o boloñesa</small></span><span class="or">o</span><span class="opt">Arroz<small>Puedes agregar plátano o huevo por $14</small></span></span>',
 gx=(n,p)=>({t:'Extras',x:[[n,p]]});
 const P3=0; /* precio extra del tercer tiempo, si lo cobran: cámbialo aquí */
-const G3={t:'Tercer tiempo (guisado del día)',o:[['Pollo en mole verde',P3],['Pollo en mole rojo',P3],['Cochinita pibil',P3],['Enmoladas (3 pz)',P3],['Tacos dorados (3 pz)',P3],['Enchiladas verdes (3 pz)',P3],['Enchiladas suizas (3 pz)',P3+24]]};
+const G3={t:'Tercer tiempo (guisado del día)',o:[['Pollo en mole verde',P3],['Pollo en mole rojo',P3],['Cochinita pibil',P3],['Enmoladas (3 pz)',P3],['Tacos dorados (3 pz)',P3],['Enchiladas verdes (3 pz)',P3]]};
+const SUI={t:'Enchiladas',x:[['Hacerlas suizas',24]],w:['Tercer tiempo (guisado del día)','Enchiladas verdes (3 pz)']};
 const INC={des:{t:'Con tus desayunos',m:'con desayunos',items:['Jugo natural y fruta','Frijoles refritos'],ch:['Café','Té']},men:{t:'Con tu Menú de El Patio',m:'con Menú de El Patio',items:['Vaso de agua','Plato de frijoles refritos']}};
 const D=[
 {id:'des',tab:'Desayunos',side:'Lado A',sub:'Para empezar bien el día',b:[
@@ -269,36 +349,50 @@ const D=[
 {h:'Omelette',n:'Mezcla de quesos con:',inc:'des',i:[['Jamón',162],['Chorizo',162],['Tocino',168],['Champiñón',143],['Vegetariano',156,'Champiñón, espinaca y queso panela']]},
 {h:'Club Sandwich del Patio',p:168,inc:'des',n:'Pan de masa madre con crujientes papas a la francesa.'},
 {h:'Chilaquiles sencillos',p:125,inc:'des',g:[SAL],n:'Salsa verde, ranchera o mole, con frijoles refritos. Agrega:',i:[['Pollo deshebrado',140],['Carne asada',155],['Huevo',137],['Pechuga asada',155],['Pechuga empanizada',168],['Milanesa de res',168]]},
-{h:'Enchiladas rellenas de pollo',p:144,inc:'des',g:[ENC,gx('Gratinadas',24)],n:'Verdes, rojas o enmoladas. Gratinadas por $24 más.'},
+{h:'Enchiladas rellenas de pollo',p:144,inc:'des',g:[ENC,{t:'Enchiladas',x:[['Hacerlas suizas',24]],w:['Salsa',['Verdes','Rojas']]}],n:'Verdes, rojas o enmoladas. Las verdes y rojas pueden ser suizas por $24 más.'},
 {h:'Molletes de queso (2 pz)',p:132,inc:'des',n:'Pan crujiente con mezcla de quesos gratinados. Con:',i:[['Jamón',148],['Chorizo',148],['Tocino',158],['Pechuga asada',168],['Pechuga empanizada',178],['Milanesa',178],['Molletes El Patio',165,'Gouda, mozzarella y parmesano con tocino crujiente y rebanadas de aguacate']]}]},
 {id:'com',tab:'Menú 3 tiempos',side:'Lado B',sub:'Menús de 3 tiempos',b:[
-{h:'Menú de El Patio',p:135,inc:'men',g:[PT,ST,G3,EXT],u:'<b>Incluye:</b> vaso de agua y plato de frijoles refritos',s:T3},
-{h:'Tercer tiempo',n:'Pregunta por el guisado del día. Lo eliges al pedir el Menú de El Patio.',tags:['Pollo en mole verde','Pollo en mole rojo','Cochinita pibil','Enmoladas (3 pz)','Tacos dorados (3 pz)','Enchiladas verdes (3 pz)','Hazlas suizas por $24 más']},
-{h:'Menú ejecutivo',p:173,c:1,inc:'men',u:'<b>Incluye:</b> vaso de agua y plato de frijoles refritos',g:[GUA,PT,ST,EXT],s:T3,n:'Incluye guarnición de ensalada y papas a la francesa o vegetales. Elige tu platillo fuerte:',i:[['Pechuga a la plancha'],['Pechuga empanizada'],['Pescaditos fritos (2 pz)'],['Milanesa de res'],['Filete de pescado','','Empanizado, empapelado, crema de chipotle o al ajillo',[{t:'Preparación',r:['Empanizado','Empapelado','Crema de chipotle','Al ajillo']}]],['Parrillada argentina','','Chorizo argentino y chistorra'],['Carne asada']]},
-{h:'Menú especial',p:197,c:1,inc:'men',u:'<b>Incluye:</b> vaso de agua y plato de frijoles refritos',g:[PT,ST,EXT],s:T3,n:'Elige tu platillo fuerte:',i:[['Hamburguesa Prime','','Pan brioche, 170 g de jugosa carne prime con queso amarillo, tocino y cebolla caramelizada, con papas a la francesa'],['Tampiqueña de arrachera','','150 g de jugosa arrachera con 2 dobladitas bañadas en la salsa que prefieras, papas a la francesa y guacamole',[SALT]]]}]},
+{h:'Menú de El Patio',p:135,inc:'men',g:[PT,ST,EXT,G3,SUI],u:'<b>Incluye:</b> vaso de agua y plato de frijoles refritos',s:T3},
+{h:'Tercer tiempo',n:'Pregunta por el guisado del día; lo eliges al pedir el Menú de El Patio. Las enchiladas verdes pueden ser suizas por $24 más.',tags:['Pollo en mole verde','Pollo en mole rojo','Cochinita pibil','Enmoladas (3 pz)','Tacos dorados (3 pz)','Enchiladas verdes (3 pz)']},
+{h:'Menú ejecutivo',p:173,c:1,inc:'men',u:'<b>Incluye:</b> vaso de agua y plato de frijoles refritos',g:[GUA,PT,ST,EXT],s:T3,n:'Incluye guarnición de ensalada y papas a la francesa o vegetales. Platillo fuerte:',i:[['Pechuga a la plancha'],['Pechuga empanizada'],['Pescaditos fritos (2 pz)'],['Milanesa de res'],['Filete de pescado','','Empanizado, empapelado, crema de chipotle o al ajillo',[{t:'Preparación',r:['Empanizado','Empapelado','Crema de chipotle','Al ajillo']}]],['Parrillada argentina','','Chorizo argentino y chistorra'],['Carne asada']]},
+{h:'Menú especial',p:197,c:1,inc:'men',u:'<b>Incluye:</b> vaso de agua y plato de frijoles refritos',g:[PT,ST,EXT],s:T3,n:'Platillo fuerte:',i:[['Hamburguesa Prime','','Pan brioche, 170 g de jugosa carne prime con queso amarillo, tocino y cebolla caramelizada, con papas a la francesa'],['Tampiqueña de arrachera','','150 g de jugosa arrachera con 2 dobladitas bañadas en la salsa que prefieras, papas a la francesa y guacamole',[SALT]]]}]},
 {id:'car',tab:'A la carta',side:'Lado C',sub:'Antojos y especialidades',cat:1,b:[
 {h:'Hamburguesas',i:[['Hamburguesa Prime',158,'Pan brioche, 170 g de jugosa carne prime con queso amarillo, tocino y cebolla caramelizada, con papas a la francesa'],['Cheese Burger',174,'Pan brioche, 170 g de carne prime, deep de quesos y tocino crujiente']]},
 {h:'Tortas',n:'Agrega queso gratinado por $25.',g:[gx('Queso gratinado',25)],i:[['Jamón',73],['Milanesa',83],['Pechuga empanizada',83],['Salchicha',73],['Huevo',73],['Cubana',88],['Hawaiana',77]]},
 {h:'Queso fundido',p:107,n:'Mezcla de quesos con tortillas de harina y chimichurri. Solo queso, o con:',i:[['Chistorra',137],['Arrachera',165],['Asada',140],['Chorizo argentino',137]]},
 {h:'Ensaladas',i:[['Ensalada El Patio',146],['Ensalada César',139,'Pechuga de pollo asada, jamón, croutones y aderezo César'],['Ensalada del Chef',130,'Lechuga fresca, pollo deshebrado, jamón y huevo cocido'],['Ensalada de atún',127,'Atún, lechuga fileteada, jitomate, cebolla y chile verde con aderezo a base de mayonesa']]},
-{h:'Huaraches',n:'Untados con frijoles refritos de la casa, lechuga, queso fresco y crema.',i:[['Asada',125],['Suadero',125],['Pechuga de pollo',110],['Huevo',95],['Arrachera',156]]},
+{h:'Huaraches',n:'Untados con frijoles refritos de la casa, lechuga, queso fresco y crema. Queso gratinado por $35 más.',g:[gx('Queso gratinado',35)],i:[['Asada',125],['Suadero',125],['Pechuga de pollo',110],['Huevo',95],['Arrachera',156]]},
 {h:'Cortes',n:'250 g de jugosa carne con chiles toreados, cebollines y papas a la francesa.',g:[TER],i:[['Arrachera',278],['Rib Eye',298]]},
 {h:'Snacks',n:'Alitas y tiras de pollo en sabor búfalo, BBQ, mango habanero, lemon pepper o parmesano.',i:[['Papas a la francesa',80],['Dedos de queso (6 pz)',80],['Papas bacon',144,'Papas a la francesa con mezcla de quesos y tocino triturado'],['Orden de alitas (6 pz)',138,'',[SAB]],['Tiras de pollo (5 pz)',177,'',[SAB]]]},
-{h:'Tacos',n:'Orden de 3 piezas, con papa natural crujiente. Agrega queso por $25 más.',g:[gx('Queso extra',25)],i:[['Suadero',153],['Campechano',128],['Bistec',153],['Arrachera',183],['Chistorra',135],['Pechuga de pollo',150],['Chorizo argentino',118]]},
-{h:'Pastas',n:'Elige tu pasta:',i:[['Pasta El Patio',107,'Cremosa mezcla de queso gouda, mozzarella y parmesano con cubos de pollo empanizado'],['3 quesos',89],['A la boloñesa',89],['Al pesto',83],['Al burro',80]]},
+{h:'Tacos',n:'Orden de 3 piezas, con papa natural crujiente. Queso fundido por $25 más.',g:[gx('Queso fundido',25)],i:[['Suadero',153],['Campechano',128],['Bistec',153],['Arrachera',183],['Chistorra',135],['Pechuga de pollo',150],['Chorizo argentino',118]]},
+{h:'Pastas',i:[['Pasta El Patio',107,'Cremosa mezcla de queso gouda, mozzarella y parmesano con cubos de pollo empanizado'],['3 quesos',89],['A la boloñesa',89],['Al pesto',83],['Al burro',80]]},
 {h:'Pitas',n:'Crujiente pan pita con mezcla de quesos y jocoque.',i:[['3 quesos',85],['Ibérica',85,'Mezcla de quesos y jamón'],['Pollo',97,'Pechuga de pollo salteada con cebolla y jalapeño'],['Chistorra',88,'Mezcla de quesos con chistorra dorada']]}]},
 {id:'beb',tab:'Bebidas',side:'Lado D',sub:'Para acompañar',b:[
 {h:'Bebidas',i:[['Malteada a base de helado',80,'Chocolate, vainilla o fresa',[MAL]],['Jugo de naranja natural, 420 ml',58],['Licuado, ½ litro',57,'Fresa, nuez, avena, plátano o chocolate',[LIC]],['Licuado, 1 litro',75,'',[LIC]],['Agua embotellada',25],['Taza de café',35],['Taza de té',33]]}]},
 {id:'ext',tab:'Extras',side:'Bonus track',sub:'Por si te quedaste con ganas',b:[
-{h:'Extras',i:[['Orden de papas a la francesa',80],['Queso extra',35],['Orden de frijoles refritos de la casa',30],['Refil de vaso de agua',15],['Jarra de agua, 1 L',50]]}]}];
+{h:'Extras',i:[['Orden de papas a la francesa',80],['Queso extra',35],['Orden de frijoles refritos de la casa',30],['Refil de vaso de agua',15],['Jarra de agua, 1 L',50]]}]},
+{id:'nav',tab:'Menú Navideño',nav:1,b:[]}];
 const $=s=>document.querySelector(s),qa=s=>document.querySelectorAll(s),tabs=$('[role=tablist]'),pan=$('#panels'),m=v=>v===''||v==null?'':'$'+v,T={},C={};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ctl=(k,n,p,g,inc)=>{T[k]={n,p,g,inc};return g.length
  ?`<span class="q cfg" data-k="${k}"><output></output><button class="a" type="button" aria-label="Elegir opciones y agregar ${n}">+<span> Agregar</span></button></span>`
  :`<span class="q" data-k="${k}"><button class="m" type="button" aria-label="Quitar uno">−</button><output>0</output><button class="a" type="button" aria-label="Agregar ${n}">+<span> Agregar</span></button></span>`};
+
+/* Menú Navideño: una pieza por tiempo y por persona */
+const NAV=[['Entrada',[['Ensalada','Lechuga, queso cabra, arándano, aguacate'],['Crema de verduras'],['Carpacho de betabel']]],
+['Primer plato',[['Pasta al pesto'],['Pasta de quesos'],['Pasta al burro'],['Pasta a la boloñesa']]],
+['Plato fuerte',[['Pechuga a la manzana'],['Pechuga a la cordón blue'],['Pierna enchilada'],['Filete de res al vino tinto con champiñones'],['Filete de pescado con quesos y chipotle']]],
+['Postre',[['Ensalada de manzana'],['Carlota de durazno']]],
+['Bebida',[['Clericot de frutos rojos'],['Ponche'],['Refresco']]]];
+const navHTML=()=>`<div class="nv"><div class="lights" aria-hidden="true"></div><div class="nv-d" aria-hidden="true">${[[7,20],[93,16],[12,58],[88,46],[50,9],[26,84],[74,78],[95,90]].map(([x,y],i)=>`<i class="sk" style="left:${x}%;top:${y}%;animation-delay:${-i*.7}s">✦</i>`).join('')}<svg class="nv-sp l" viewBox="0 0 120 200"><use href="#sp"/></svg><svg class="nv-sp r" viewBox="0 0 120 200"><use href="#sp"/></svg><i class="bb"></i><i class="bb s"></i></div>
+<div class="nv-in"><p class="nv-k">El Patio · Nochebuena</p><h2>Menú Navideño</h2><p class="nv-w">Una pieza de cada tiempo para <b class="nvp"></b></p>
+${NAV.map(([h,l],c)=>`<section class="nc"><h3><span>${h}</span></h3><div class="nd" role="radiogroup" aria-label="${h}">${l.map(([n,s],d)=>`<button type="button" role="radio" aria-checked="false" data-c="${c}" data-d="${d}"><span>${n}${s?`<small>${s}</small>`:''}</span><i aria-hidden="true">✓</i></button>`).join('')}</div></section>`).join('')}
+<p class="nv-f">✦ Feliz Navidad ✦</p></div></div>`;
+
 D.forEach((s,k)=>{
- const t=document.createElement('button');t.role='tab';t.textContent=s.tab;t.id='t'+s.id;t.setAttribute('aria-controls','p'+s.id);tabs.append(t);
+ const t=document.createElement('button');t.role='tab';t.textContent=(s.nav?'✦ ':'')+s.tab;t.id='t'+s.id;if(s.nav)t.className='nvt';t.setAttribute('aria-controls','p'+s.id);tabs.append(t);
  const p=document.createElement('section');p.className='panel';p.id='p'+s.id;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',t.id);
- p.innerHTML=`<div class="side"><h2>${s.tab}</h2><span>${s.side}, ${s.sub.toLowerCase()}</span></div><div class="cols">`+s.b.map((b,bi)=>{
+ p.innerHTML=s.nav?navHTML():`<div class="side"><h2>${s.tab}</h2><span>${s.side}, ${s.sub.toLowerCase()}</span></div><div class="cols">`+s.b.map((b,bi)=>{
   const id=k+'.'+bi,bg=b.g||[],nm=x=>b.n?b.h+' · '+x:x;
   const tg=b.tags?`<ul class="tag">${b.tags.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
   const bc=b.p&&!b.c?`<div class="row">${ctl(id,b.h,b.p,bg,b.inc)}</div>`:'';
@@ -312,85 +406,142 @@ show(0);
 D.forEach((s,k)=>{if(!s.cat)return;const p=$('#p'+s.id),bl=[...p.querySelectorAll('.blk')],r=document.createElement('div');r.className='cats';r.setAttribute('role','group');r.setAttribute('aria-label','Categorías');
 ['Todo',...s.b.map(b=>b.h)].forEach((x,j)=>{const c=document.createElement('button');c.type='button';c.textContent=x;c.setAttribute('aria-pressed',!j);c.onclick=()=>{r.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===c));bl.forEach((e,i)=>e.hidden=j>0&&i!=j-1)};r.append(c)});p.querySelector('.side').after(r)});
 
-/* elegir opciones de un platillo */
+/* personas: cada selección pertenece a una persona (AP = persona activa) */
+let PS=[{id:1,name:''}],AP=1,NID=1;const NV={},BV={},MV={};
+const pi=id=>PS.findIndex(p=>p.id==id),plab=id=>'Persona '+(pi(id)+1),pnm=id=>plab(id)+(PS[pi(id)].name?' · '+PS[pi(id)].name:'');
+const linesOf=id=>Object.keys(C).filter(k=>T[k].pid==id),navOf=id=>NV[id]||{},
+ navTxt=id=>Object.keys(navOf(id)).sort().map(c=>[NAV[c][0],NAV[c][1][navOf(id)[c]][0],c]),
+ incOf=id=>[...new Set(linesOf(id).map(k=>T[k].inc).filter(Boolean))],
+ act=()=>PS.filter(p=>linesOf(p.id).length||Object.keys(navOf(p.id)).length),
+ mvn=id=>MV[id]=MV[id]||{a:1,f:1},
+ mvTxt=id=>{const x=mvn(id),r=[];if(x.a)r.push('vaso de agua');if(x.f)r.push('frijoles refritos');return r.length?r.join(' y '):'sin agua ni frijoles'},
+ dv=e=>e.v+(e.v=='Sopa del día'?' ('+(SOPA_DIA||'confirmar cuál es hoy')+')':'');
+const addP=()=>{PS.push({id:++NID,name:''});AP=NID;paint()};
+const nextP=()=>{const i=pi(AP);if(i<PS.length-1)AP=PS[i+1].id;else{PS.push({id:++NID,name:''});AP=NID}paint();$('#carta').scrollIntoView()};
+function delP(id){linesOf(id).forEach(k=>delete C[k]);delete NV[id];delete BV[id];delete MV[id];PS.splice(pi(id),1);if(AP==id)AP=PS[0].id;paint()}
+let tmr;function toast(t,btn,fn){const e=$('#tt');e.innerHTML=`<span>${t}</span>`+(btn?`<button type="button">${btn}</button>`:'');e.hidden=false;if(btn)e.querySelector('button').onclick=()=>{e.hidden=true;fn()};clearTimeout(tmr);tmr=setTimeout(()=>e.hidden=true,8000)}
+const combo=(id,k)=>{const had=linesOf(id).some(x=>T[x].inc);return()=>{if(!had&&T[k].inc)toast(plab(id)+': '+T[k].n+' agregado. ¿Sigue otra persona?','Siguiente persona',nextP)}};
+
+/* elegir opciones de un platillo (desplegable) */
 let O=null;
 const on=x=>Array.isArray(x)?x[0]:x,od=x=>Array.isArray(x)?x[1]:0,ls=g=>g.r||g.o;
-const vis=g=>{if(!g.w)return true;const i=O.t.g.findIndex(x=>x.t==g.w[0]);return i>=0&&O.r[i]!=null&&on(ls(O.t.g[i])[O.r[i]])==g.w[1]};
-function openOpt(k){
- const t=T[k];O={k,t,r:{},x:{},q:1};
- $('#ot').textContent=t.n;$('#opr').textContent='$'+t.p;
+const vis=g=>{if(!g.w)return true;const i=O.t.g.findIndex(x=>x.t==g.w[0]);if(i<0||O.r[i]==null)return false;const v=on(ls(O.t.g[i])[O.r[i]]);return Array.isArray(g.w[1])?g.w[1].includes(v):v==g.w[1]};
+function openOpt(k,ek){
+ const t=T[k],e=ek&&T[ek];O={k,t,r:e?{...e.r}:{},x:{},q:e?C[ek]:1,pid:e?e.pid:AP,ek};
+ if(e)Object.keys(e.x).forEach(g=>O.x[g]={...e.x[g]});
+ $('#ot').textContent=t.n;$('#opr').textContent='$'+t.p+(PS.length>1?' · para '+pnm(O.pid):'');
  $('#og').innerHTML=t.g.map((g,gi)=>ls(g)
-  ?`<fieldset class="grp" data-g="${gi}"><legend>${g.t}<small>${g.r?'Elige una':'Opcional'}</small></legend><div class="chips" role="radiogroup" aria-label="${g.t}">${ls(g).map((x,j)=>`<button type="button" role="radio" aria-checked="false" data-j="${j}">${on(x)}${od(x)?` <em>+$${od(x)}</em>`:''}</button>`).join('')}</div></fieldset>`
+  ?`<fieldset class="grp" data-g="${gi}"><legend>${g.t}${g.r?'':'<small>Opcional</small>'}</legend>${g.note?`<p class="gn">${g.note}</p>`:''}<div class="chips" role="radiogroup" aria-label="${g.t}">${ls(g).map((x,j)=>`<button type="button" role="radio" aria-checked="false" data-j="${j}">${on(x)}${od(x)?` <em>+$${od(x)}</em>`:''}</button>`).join('')}</div></fieldset>`
   :`<fieldset class="grp" data-g="${gi}"><legend>${g.t}<small>Opcional</small></legend><div class="chips">${g.x.map((x,j)=>`<button type="button" role="checkbox" aria-checked="false" data-j="${j}">${x[0]} <em>+$${x[1]}</em></button>`).join('')}</div></fieldset>`).join('');
- $('#oq').textContent=1;calc();$('#od').showModal();$('#od').scrollTop=0}
+ qa('#og .grp').forEach(f=>{const gi=f.dataset.g,g=t.g[gi];f.querySelectorAll('button').forEach(b=>{const j=+b.dataset.j;b.setAttribute('aria-checked',ls(g)?O.r[gi]===j:!!(O.x[gi]&&O.x[gi][j]))})});
+ $('#oq').textContent=O.q;calc();$('#od').showModal();$('#od').scrollTop=0}
 function calc(){
  const t=O.t;let ex=0;const miss=[];
  qa('#og .grp').forEach(f=>{const gi=f.dataset.g,v=vis(t.g[gi]);f.hidden=!v;if(!v&&O.x[gi]){delete O.x[gi];f.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',false))}});
  t.g.forEach((g,gi)=>{if(!vis(g))return;if(ls(g)){if(O.r[gi]==null){if(g.r)miss.push(g.t.toLowerCase())}else ex+=od(ls(g)[O.r[gi]])}else Object.keys(O.x[gi]||{}).forEach(j=>{if(O.x[gi][j])ex+=g.x[j][1]})});
  O.unit=t.p+ex;O.miss=miss;
  const b=$('#oadd');b.disabled=!!miss.length;
- b.textContent=miss.length?'Falta elegir: '+miss.join(', '):'Agregar · $'+O.unit*O.q}
+ b.textContent=miss.length?'Falta elegir: '+miss.join(', '):(O.ek?'Guardar cambios · $':'Agregar · $')+O.unit*O.q}
 $('#og').onclick=e=>{const b=e.target.closest('button');if(!b)return;
- const gi=b.closest('.grp').dataset.g,j=+b.dataset.j,g=O.t.g[gi];
- if(ls(g)){if(g.o&&O.r[gi]===j){delete O.r[gi];b.setAttribute('aria-checked',false)}else{O.r[gi]=j;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',x===b))}}
+ const gi=b.closest('.grp').dataset.g,j=+b.dataset.j,g=O.t.g[gi];let pick=false;
+ if(ls(g)){if(g.o&&O.r[gi]===j){delete O.r[gi];b.setAttribute('aria-checked',false)}else{O.r[gi]=j;pick=true;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',x===b))}}
  else{const x=O.x[gi]=O.x[gi]||{};x[j]=!x[j];b.setAttribute('aria-checked',!!x[j])}
- calc()};
+ calc();
+ /* al elegir, llevar a la siguiente pregunta (p. ej. huevo o plátano justo después del arroz) */
+ if(pick){const nx=[...qa('#og .grp')].find(f=>!f.hidden&&+f.dataset.g>+gi);if(nx)nx.scrollIntoView({behavior:'smooth',block:'nearest'})}};
 $('#om').onclick=()=>{if(O.q>1){O.q--;$('#oq').textContent=O.q;calc()}};
 $('#ou').onclick=()=>{if(O.q<20){O.q++;$('#oq').textContent=O.q;calc()}};
 $('#oadd').onclick=()=>{if(O.miss.length)return;
  const t=O.t,d=[],sig=[];
- t.g.forEach((g,gi)=>{if(ls(g)){if(O.r[gi]!=null){const o=ls(g)[O.r[gi]];d.push(g.t+': '+on(o)+(od(o)?' (+$'+od(o)+')':''));sig.push(gi+':'+O.r[gi])}}
-  else if(vis(g))Object.keys(O.x[gi]||{}).filter(j=>O.x[gi][j]).forEach(j=>{d.push('Extra: '+g.x[j][0]+' (+$'+g.x[j][1]+')');sig.push('x'+gi+'_'+j)})});
- const key=O.k+'#'+sig.join(',');T[key]={n:t.n,p:O.unit,d,inc:t.inc};
- C[key]=(C[key]||0)+O.q;$('#od').close();paint(true)};
+ t.g.forEach((g,gi)=>{if(!vis(g))return;
+  if(ls(g)){if(O.r[gi]!=null){const o=ls(g)[O.r[gi]];d.push({g:g.t,v:on(o),c:od(o)});sig.push(gi+':'+O.r[gi])}}
+  else Object.keys(O.x[gi]||{}).filter(j=>O.x[gi][j]).forEach(j=>{d.push({g:g.t,v:g.x[j][0],c:g.x[j][1],e:1});sig.push('x'+gi+'_'+j)})});
+ const key=O.pid+'|'+O.k+'#'+sig.join(','),after=O.ek?()=>{}:combo(O.pid,O.k),xs={};
+ Object.keys(O.x).forEach(g=>xs[g]={...O.x[g]});
+ if(O.ek)delete C[O.ek];
+ T[key]={n:t.n,p:O.unit,p0:t.p,d,inc:t.inc,k:O.k,pid:O.pid,cfg:1,r:{...O.r},x:xs};
+ C[key]=(C[key]||0)+O.q;$('#od').close();paint(true);after()};
 $('#ox').onclick=()=>$('#od').close();
 $('#od').onclick=e=>{if(e.target.id=='od')$('#od').close()};
 
 /* pedido */
-let PEOPLE=1,BV=[],MV=[];
-const mvn=j=>{MV[j]=MV[j]||{a:1,f:1};return MV[j]},mvTxt=j=>{const m=mvn(j),x=[];if(m.a)x.push('vaso de agua');if(m.f)x.push('frijoles refritos');return x.length?x.join(' y '):'sin agua ni frijoles'};
-function incU(){const u={};Object.keys(C).forEach(k=>{const i=T[k].inc;if(i)u[i]=(u[i]||0)+C[k]});return u}
-function incMsg(){const u=incU();return Object.keys(u).map(i=>{const n=Math.min(PEOPLE,u[i]),d=INC[i];return '\nIncluido '+d.m+' ('+n+'): '+(i=='men'?Array.from({length:n},(_,j)=>'\n  '+(n>1?'Persona '+(j+1)+': ':'')+mvTxt(j)).join(''):d.items.join(', '))+(d.ch?'\nBebidas incluidas: '+[...BV].join(', '):'')}).join('')}
-function renderBv(){
- const u=incU(),ks=Object.keys(u),f=$('#bv');
- BV.length=Math.min(PEOPLE,u.des||0);f.hidden=!ks.length;
- f.querySelector('.rows').innerHTML=ks.map(i=>{const n=Math.min(PEOPLE,u[i]),d=INC[i];
-  if(i=='men')return `<p class="inc"><b>${d.t}:</b> ya va incluido, sin costo. Toca para elegir qué quiere llevar${n>1?' cada persona':''}.</p>`+Array.from({length:n},(_,j)=>{const m=mvn(j);return `<div class="bvr"><span>${n>1?'Persona '+(j+1):'Tu menú'}</span><div class="chips" role="group" aria-label="Incluido persona ${j+1}"><button type="button" role="checkbox" aria-checked="${!!m.a}" data-i="${j}" data-m="a">${m.a?'✓ ':''}Vaso de agua</button><button type="button" role="checkbox" aria-checked="${!!m.f}" data-i="${j}" data-m="f">${m.f?'✓ ':''}Frijoles refritos</button></div></div>`}).join('');
-  return `<p class="inc"><b>${d.t}${n>1?' (×'+n+')':''}:</b> ${d.items.join(', ')}${d.ch?' y '+d.ch.join(' o ').toLowerCase():''}.</p>`
-  +(d.ch?Array.from({length:n},(_,j)=>`<div class="bvr"><span>${n>1?'Bebida '+(j+1):'Tu bebida'}</span><div class="chips" role="radiogroup" aria-label="Bebida ${j+1}">${d.ch.map(x=>`<button type="button" role="radio" aria-checked="${BV[j]==x}" data-i="${j}" data-v="${x}">${x}</button>`).join('')}</div></div>`).join(''):'')}).join('')}
-function link0(){const ks=Object.keys(C),a=$('#wa'),sv=$('#sv [aria-checked=true]'),n=$('#nm').value.trim(),f=$('#fine'),miss=[];
- if([...BV].some(x=>!x))miss.push('la bebida incluida');if(!sv)miss.push('cómo lo quieres');if(!n)miss.push('tu nombre');
- if(!ks.length||miss.length){a.removeAttribute('href');a.setAttribute('aria-disabled','true');f.textContent=miss.length?'Falta: '+miss.join(' y '):FINE;return}
- let t='Hola El Patio, quiero hacer un pedido:\n\n'+ks.map(k=>`• ${C[k]} × ${T[k].n} — $${C[k]*T[k].p}`+(T[k].d?T[k].d.map(x=>'\n    '+x).join(''):'')).join('\n')+'\n\nTotal: '+$('#tot').textContent+'\n';
- const aqui=sv.dataset.v=='Comer aquí',mn=$('#mn').value.trim();
- t+='\n'+sv.dataset.v+(aqui&&mn?' (mesa '+mn+')':'')+'\nNombre: '+n+'\nPersonas: '+PEOPLE+incMsg();
- const qn=[...qa('#qn [aria-checked=true]')].map(x=>x.textContent);if(qn.length)t+='\nAjustes: '+qn.join(', ');
- const o=$('#nt').value.trim();if(o)t+='\nNotas: '+o;
- t+='\n\nEl Patio, cocina de casa desde 1999\n📍 '+ADDR+'\n🗺️ '+MAP+'\n📞 '+TELT+'\n📸 Instagram @elpatio_rest: '+IG;
- a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);a.removeAttribute('aria-disabled');f.textContent=FINE}
+function addC(ck,d){const n=(C[ck]||0)+d;n>0?C[ck]=n:delete C[ck];paint(d>0)}
+function addS(k){const ck=AP+'|'+k;if(!T[ck])T[ck]={...T[k],k,pid:AP,p0:T[k].p};const after=combo(AP,ck);addC(ck,1);after()}
+pan.addEventListener('click',e=>{
+ const nb=e.target.closest('.nd button');
+ if(nb){const o=NV[AP]=NV[AP]||{},c=nb.dataset.c;o[c]==nb.dataset.d?delete o[c]:o[c]=+nb.dataset.d;paint(o[c]!=null);return}
+ const b=e.target.closest('.q button');
+ if(b){const q=b.closest('.q'),k=q.dataset.k;if(q.classList.contains('cfg'))return openOpt(k);b.classList.contains('a')?addS(k):addC(AP+'|'+k,-1);return}
+ const li=e.target.closest('.blk li');if(li&&!e.target.closest('button')){const q=li.querySelector('.q.cfg');if(q)openOpt(q.dataset.k)}});
+
+const lineHTML=k=>{const x=T[k],c=C[k],d=x.d||[],pz=d.filter(e=>!e.e),px=d.filter(e=>e.e);
+ return `<li><div class="ln"><b>${x.n}</b><span class="q has" data-ck="${k}"><button class="m" type="button" aria-label="Quitar uno">−</button><output>${c}</output><button class="a" type="button" aria-label="Agregar uno más">+</button></span><span class="pr">$${c*x.p0}</span></div>`
+ +(pz.length?`<ul class="pz">${pz.map(e=>`<li>${e.g}: ${dv(e)}${e.c?` <em>+$${e.c*c}</em>`:''}</li>`).join('')}</ul>`:'')
+ +(px.length?`<ul class="px">${px.map(e=>`<li><span>+ ${e.v}</span><em>+$${e.c*c}</em></li>`).join('')}</ul>`:'')
+ +`<div class="la">${x.cfg?`<button class="ed" type="button" data-ck="${k}">Editar</button>`:''}<button class="rm" type="button" data-ck="${k}">Quitar</button></div></li>`};
+const incHTML=(id,i)=>{const d=INC[i];
+ if(i=='men'){const x=mvn(id);return `<p class="inc"><b>${d.t}:</b> sin costo. Toca para quitar lo que no quieras llevar.</p><div class="chips" role="group" aria-label="Incluido ${plab(id)}"><button type="button" role="checkbox" aria-checked="${!!x.a}" data-p="${id}" data-m="a">${x.a?'✓ ':''}Vaso de agua</button><button type="button" role="checkbox" aria-checked="${!!x.f}" data-p="${id}" data-m="f">${x.f?'✓ ':''}Frijoles refritos</button></div>`}
+ return `<p class="inc"><b>${d.t}:</b> ${d.items.join(', ')}. Elige tu bebida:</p><div class="chips" role="radiogroup" aria-label="Bebida ${plab(id)}">${d.ch.map(x=>`<button type="button" role="radio" aria-checked="${BV[id]==x}" data-p="${id}" data-v="${x}">${x}</button>`).join('')}</div>`};
+function sumHTML(){return act().map(p=>{const id=p.id,mine=linesOf(id),nv=navTxt(id),ic=incOf(id),sub=mine.reduce((a,k)=>a+C[k]*T[k].p,0);
+ return `<section class="pc"><div class="ph"><h3>${plab(id)}</h3><input class="pn" data-p="${id}" value="${esc(p.name)}" placeholder="Nombre (opcional)" aria-label="Nombre de ${plab(id)}">${PS.length>1?`<button class="pdel" type="button" data-p="${id}">Quitar persona</button>`:''}</div>`
+ +(mine.length?`<h4>Platillos</h4><ul class="pl">${mine.map(lineHTML).join('')}</ul>`:'')
+ +(ic.length?`<h4>Complementos incluidos</h4>${ic.map(i=>incHTML(id,i)).join('')}`:'')
+ +(nv.length?`<h4>Menú Navideño</h4><ul class="pl nvl">${nv.map(([a,b,c])=>`<li><span><small>${a}</small> ${b}</span><button class="rm" type="button" data-p="${id}" data-nc="${c}" aria-label="Quitar ${b}">×</button></li>`).join('')}</ul>`:'')
+ +`<p class="sb"><span>Subtotal</span><b>$${sub}</b></p></section>`}).join('')}
+$('#sum').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ck=b.dataset.ck,q=b.closest('.q');
+ if(q){addC(q.dataset.ck,b.classList.contains('a')?1:-1);return}
+ if(b.dataset.nc!=null){delete NV[b.dataset.p][b.dataset.nc];paint();return}
+ if(b.classList.contains('rm')){delete C[ck];paint();return}
+ if(b.classList.contains('ed'))return openOpt(T[ck].k,ck);
+ if(b.classList.contains('pdel'))return delP(+b.dataset.p);
+ if(b.dataset.m){const x=mvn(+b.dataset.p);x[b.dataset.m]=x[b.dataset.m]?0:1;paint();return}
+ if(b.dataset.v){BV[+b.dataset.p]=b.dataset.v;paint()}};
+$('#sum').oninput=e=>{const i=e.target;if(!i.classList.contains('pn'))return;PS[pi(+i.dataset.p)].name=i.value;whoPaint();link()};
+$('#np').onclick=()=>{$('#dr').close();addP();$('#carta').scrollIntoView()};
+const whoPaint=()=>{$('#who').innerHTML='<span class="wl">Pide:</span>'+PS.map(p=>{const n=linesOf(p.id).reduce((a,k)=>a+C[k],0)+Object.keys(navOf(p.id)).length;return `<button class="wp" type="button" data-p="${p.id}" aria-pressed="${p.id==AP}">${esc(pnm(p.id))}${n?`<em>${n}</em>`:''}</button>`}).join('')+'<button class="wp add" type="button">+ Persona</button>'};
+$('#who').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){AP=+b.dataset.p;paint()}else addP()};
+
+const SEP='━━━━━━━━━━━━━━━━';
+function msg(sv,n){
+ const ps=act(),mn=$('#mn').value.trim(),aqui=sv.dataset.v=='Comer aquí';let tot=0,ext=0,nvAny=0;
+ let t='🍽️ *PEDIDO · EL PATIO*\n'+SEP+'\n*📋 DATOS DEL CLIENTE*\n• Nombre: '+n+'\n• Tipo de pedido: '+sv.dataset.v+(aqui&&mn?'\n• Mesa: '+mn:'')+'\n• Personas: '+ps.length;
+ ps.forEach(p=>{const id=p.id,mine=linesOf(id),nv=navTxt(id),ic=incOf(id);let sub=0;
+  t+='\n\n'+SEP+'\n*👤 '+pnm(id).toUpperCase()+'*';
+  if(mine.length){t+='\n\n*🍴 Platillos*';mine.forEach((k,i)=>{const x=T[k],c=C[k],d=x.d||[];sub+=c*x.p;ext+=c*(x.p-x.p0);tot+=c*x.p;
+   t+='\n'+(i+1)+'. '+c+' × '+x.n+' — $'+c*x.p0;
+   d.filter(e=>!e.e).forEach(e=>t+='\n     ▫️ '+e.g+': '+dv(e)+(e.c?' (+$'+e.c*c+')':''));
+   d.filter(e=>e.e).forEach(e=>t+='\n     ➕ Extra: '+e.v+' (+$'+e.c*c+')')})}
+  if(ic.length){t+='\n\n*🥤 Complementos incluidos*';ic.forEach(i=>{if(i=='men')t+='\n• Con Menú de El Patio: '+mvTxt(id);else t+='\n• Con desayuno: '+INC.des.items.join(', ')+'\n• Bebida: '+BV[id]})}
+  if(nv.length){nvAny=1;t+='\n\n*🎄 Menú Navideño*';nv.forEach(([a,b])=>t+='\n• '+a+': '+b)}
+  if(mine.length)t+='\n\n💰 Subtotal '+plab(id)+': $'+sub});
+ t+='\n\n'+SEP+'\n*💰 TOTAL*\n• Platillos: $'+(tot-ext)+(ext?'\n• Extras y cargos adicionales: $'+ext:'')+'\n*Total a pagar: $'+tot+'*'+(nvAny?'\n_El total no incluye el Menú Navideño._':'');
+ const qn=[...qa('#qn [aria-checked=true]')].map(x=>x.textContent);if(qn.length)t+='\n\n*⚙️ Ajustes para todo el pedido*\n'+qn.join(', ');
+ const o=$('#nt').value.trim();if(o)t+='\n\n*📝 Notas*\n'+o;
+ return t+'\n\n'+SEP+'\nEl Patio, cocina de casa desde 1999\n📍 '+ADDR+'\n🗺️ '+MAP+'\n📞 '+TELT+'\n📸 Instagram @elpatio_rest: '+IG}
+function link0(){const a=$('#wa'),sv=$('#sv [aria-checked=true]'),n=$('#nm').value.trim(),f=$('#fine'),miss=[],ps=act();
+ ps.forEach(p=>{if(incOf(p.id).includes('des')&&!BV[p.id])miss.push('la bebida de '+plab(p.id))});if(!sv)miss.push('cómo lo quieres');if(!n)miss.push('tu nombre');
+ if(!ps.length||miss.length){a.removeAttribute('href');a.setAttribute('aria-disabled','true');f.textContent=miss.length?'Falta: '+miss.join(', '):FINE;return}
+ a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg(sv,n));a.removeAttribute('aria-disabled');f.textContent=FINE}
 function paint(bump){
- const ks=Object.keys(C),cnt=ks.reduce((a,k)=>a+C[k],0),tot=ks.reduce((a,k)=>a+C[k]*T[k].p,0);
- $('#lines').innerHTML=ks.map(k=>`<li><span>${T[k].n}${T[k].d?`<small>${T[k].d.join(' · ')}</small>`:''}<small>$${T[k].p} c/u</small></span><span class="q has" data-k="${k}"><button class="m" type="button" aria-label="Quitar uno">−</button><output></output><button class="a" type="button" aria-label="Agregar uno más">+</button></span><b>$${C[k]*T[k].p}</b></li>`).join('');
- qa('.q').forEach(q=>{const k=q.dataset.k,cf=q.classList.contains('cfg'),n=cf?ks.reduce((a,x)=>x.startsWith(k+'#')?a+C[x]:a,0):C[k]||0;q.classList.toggle('has',n>0);q.querySelector('output').textContent=cf?'×'+n:n});
+ const ks=Object.keys(C),cnt=ks.reduce((a,k)=>a+C[k],0)+PS.reduce((a,p)=>a+Object.keys(navOf(p.id)).length,0),tot=ks.reduce((a,k)=>a+C[k]*T[k].p,0),ext=ks.reduce((a,k)=>a+C[k]*(T[k].p-T[k].p0),0),mc={};
+ ks.forEach(k=>{if(T[k].pid==AP)mc[T[k].k]=(mc[T[k].k]||0)+C[k]});
+ qa('#panels .q').forEach(q=>{const n=mc[q.dataset.k]||0;q.classList.toggle('has',n>0);q.querySelector('output').textContent=q.classList.contains('cfg')?'×'+n:n});
+ qa('.nd button').forEach(b=>b.setAttribute('aria-checked',navOf(AP)[b.dataset.c]==b.dataset.d));
+ qa('.nvp').forEach(e=>e.textContent=pnm(AP));
+ whoPaint();$('#sum').innerHTML=sumHTML();
  document.body.classList.toggle('hascart',cnt>0);
  $('#cn').textContent=cnt==1?'platillo':'platillos';$('#ct').textContent=$('#tot').textContent='$'+tot;
+ const nvAny=PS.some(p=>Object.keys(navOf(p.id)).length),tx=$('#tx');tx.hidden=!(ext||nvAny);tx.textContent=(ext?'Platillos $'+(tot-ext)+' · Extras y cargos adicionales $'+ext:'')+(ext&&nvAny?' · ':'')+(nvAny?'El Menú Navideño no suma al total.':'');
  if(!cnt&&$('#dr').open)$('#dr').close();
  if(bump){const b=$('#bar');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
- renderBv();link()}
-function add(k,d){const n=(C[k]||0)+d;n>0?C[k]=n:delete C[k];paint(d>0)}
-document.addEventListener('click',e=>{
- const b=e.target.closest('.q button');if(!b)return;const q=b.closest('.q');
- if(q.classList.contains('cfg'))return openOpt(q.dataset.k);
- add(q.dataset.k,b.classList.contains('a')?1:-1)});
+ link()}
 $('#bar').onclick=()=>$('#dr').showModal();
-$('#clr').onclick=()=>{Object.keys(C).forEach(k=>delete C[k]);paint()};
+$('#clr').onclick=()=>{Object.keys(C).forEach(k=>delete C[k]);Object.keys(NV).forEach(k=>delete NV[k]);paint()};
 $('#x').onclick=()=>$('#dr').close();
 $('#dr').onclick=e=>{if(e.target.id=='dr')$('#dr').close()};
+$('#hn').onclick=()=>{show(D.length-1);$('#carta').scrollIntoView()};
 $('#sv').onclick=e=>{const b=e.target.closest('button');if(!b)return;qa('#sv button').forEach(x=>x.setAttribute('aria-checked',x===b));$('#mesa').hidden=b.dataset.v!='Comer aquí';link()};
 $('#qn').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-checked',b.getAttribute('aria-checked')!='true');link()};
-$('#pm').onclick=()=>{if(PEOPLE>1){PEOPLE--;$('#pn').textContent=PEOPLE;paint()}};
-$('#pp').onclick=()=>{if(PEOPLE<20){PEOPLE++;$('#pn').textContent=PEOPLE;paint()}};
-$('#bv').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){const m=mvn(+b.dataset.i);m[b.dataset.m]=m[b.dataset.m]?0:1;renderBv();link();return}BV[+b.dataset.i]=b.dataset.v;renderBv();link()};
 $('#nm').oninput=$('#mn').oninput=$('#nt').oninput=link;
 
 function link(){link0()}
@@ -406,10 +557,11 @@ $('#hp').onclick=$('#mp').onclick=tog;
 setInterval(()=>{if(au.paused)return;const n=document.createElement('span');n.className='note';n.textContent=['♪','♫','♪'][Math.random()*3|0];n.style.left=(25+Math.random()*50)+'%';n.style.setProperty('--dx',(Math.random()*90-45)+'px');n.onanimationend=()=>n.remove();$('.deck').append(n)},900);
 
 /* luces del patio */
-let h='<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 2'+Array.from({length:8},(_,s)=>`Q${s*12.5+6.25} 16 ${s*12.5+12.5} 2`).join('')+'"/></svg>';
+function lightsHTML(){let h='<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 2'+Array.from({length:8},(_,s)=>`Q${s*12.5+6.25} 16 ${s*12.5+12.5} 2`).join('')+'"/></svg>';
 for(let s=0;s<8;s++)for(const t of[.2,.5,.8])h+=`<i style="left:${(s+t)*12.5}%;top:${(2+28*t*(1-t))*3}px;animation-delay:${-Math.random()*3}s;--c:${['#c8a96b','#8fa58a','#c9765f'][(s*3+Math.round(t*5))%3]}"></i>`;
-$('.lights').innerHTML=h;
+return h}qa('.lights').forEach(e=>e.innerHTML=lightsHTML());
 const f=$('#fall');for(let i=0;i<9;i++){const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('viewBox','0 0 120 200');e.setAttribute('class','fall');e.innerHTML='<use href="#sp"/>';e.style.left=(i*11+Math.random()*8)+'%';e.style.animationDuration=(26+Math.random()*22)+'s';e.style.animationDelay=(-Math.random()*40)+'s';e.style.width=(22+Math.random()*26)+'px';f.append(e)}
+paint();
 </script>
 </body>
 </html>
