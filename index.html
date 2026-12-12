@@ -343,7 +343,7 @@ body{font-size:16px}
 </section>
 <footer>Todos nuestros platillos son preparados al momento. Gracias por tu visita y por el tiempo de espera.<br>Maqueta visual de ejemplo, no es el sitio oficial.</footer>
 
-<audio id="au" loop preload="metadata" src="musica.mp3"></audio>
+<audio id="au" loop preload="auto" src="musica.mp3"></audio>
 <button class="mp" id="mp" type="button" aria-label="Reproducir música"><span class="d"></span><span class="ic">▶</span><span class="t"><span id="mt">Poner música</span><small>Elvis Presley · If Every Day Was Like Christmas</small></span></button>
 <button class="bar" id="bar" type="button" aria-label="Ver tu pedido"><span><b id="ct">$0</b> <span id="cn"></span></span><span class="vp">Ver pedido</span></button>
 
@@ -378,6 +378,8 @@ body{font-size:16px}
 <script>
 /* SVC: 1 = mostrar «Comer aquí / Para llevar» (para la carta abierta después de diciembre); 0 = oculto (cenas navideñas por reserva) */
 const SVC=0;
+/* PRUEBA: 1 = todos los precios en $0 (prueba con conocidos); 0 = precios reales */
+const PRUEBA=1,X=n=>PRUEBA?0:n;
 const WA='525569395408',TELT='55 6939 5408',ADDR='Av. 1° de Mayo, Manzana 031, San Lorenzo, 54000 Tlalnepantla, Estado de México',MAP='https://share.google/jo8pHwcm10a6oHSkU',IG='https://www.instagram.com/elpatio_rest',
 FINE='Se abre WhatsApp con tu pedido listo; solo toca enviar.';
 /* grupos: r = elige una (obligatorio) · x = extras opcionales con precio */
@@ -394,12 +396,12 @@ SAB={t:'Sabor',r:['Búfalo','BBQ','Mango habanero','Lemon pepper','Parmesano']},
 MAL={t:'Sabor',r:['Chocolate','Vainilla','Fresa']},
 LIC={t:'Sabor',r:['Fresa','Nuez','Avena','Plátano','Chocolate']},
 HUE={t:'Tus huevos',r:['Salchicha','Chorizo','Rancheros','Divorciados','Al albañil','A la mexicana','Jamón','Tocino']},
-EXT={t:'Extra con arroz',x:[['Plátano',14],['Huevo',14]],w:['Segundo tiempo','Arroz']},
-T3='<span class="st"><b>1 · Primer tiempo</b></span><span class="opts"><span class="opt">Consomé</span><span class="or">o</span><span class="opt">Sopa del día<small>'+SOPA_CORTA+'</small></span></span><span class="st"><b>2 · Segundo tiempo</b></span><span class="opts"><span class="opt">Pasta<small>Quesos, pesto, al burro o boloñesa</small></span><span class="or">o</span><span class="opt">Arroz<small>Puedes agregar plátano o huevo por $14</small></span></span>',
-gx=(n,p)=>({t:'Extras',x:[[n,p]]});
+EXT={t:'Extra con arroz',x:[['Plátano',X(14)],['Huevo',X(14)]],w:['Segundo tiempo','Arroz']},
+T3='<span class="st"><b>1 · Primer tiempo</b></span><span class="opts"><span class="opt">Consomé</span><span class="or">o</span><span class="opt">Sopa del día<small>'+SOPA_CORTA+'</small></span></span><span class="st"><b>2 · Segundo tiempo</b></span><span class="opts"><span class="opt">Pasta<small>Quesos, pesto, al burro o boloñesa</small></span><span class="or">o</span><span class="opt">Arroz<small>Puedes agregar plátano o huevo por $'+X(14)+'</small></span></span>',
+gx=(n,p)=>({t:'Extras',x:[[n,X(p)]]});
 const P3=0; /* precio extra del tercer tiempo, si lo cobran: cámbialo aquí */
 const G3={t:'Tercer tiempo (guisado del día)',o:[['Pollo en mole verde',P3],['Pollo en mole rojo',P3],['Cochinita pibil',P3],['Enmoladas (3 pz)',P3],['Tacos dorados (3 pz)',P3],['Enchiladas verdes (3 pz)',P3]]};
-const SUI={t:'Enchiladas',x:[['Hacerlas suizas',24]],w:['Tercer tiempo (guisado del día)','Enchiladas verdes (3 pz)']};
+const SUI={t:'Enchiladas',x:[['Hacerlas suizas',X(24)]],w:['Tercer tiempo (guisado del día)','Enchiladas verdes (3 pz)']};
 const INC={des:{t:'Con tus desayunos',m:'con desayunos',items:['Jugo natural y fruta','Frijoles refritos'],ch:['Café','Té']},men:{t:'Con tu Menú de El Patio',m:'con Menú de El Patio',items:['Vaso de agua','Plato de frijoles refritos']}};
 const D=[
 {id:'des',tab:'Desayunos',side:'Lado A',sub:'Para empezar bien el día',b:[
@@ -408,22 +410,22 @@ const D=[
 {h:'Omelette',n:'Mezcla de quesos con:',inc:'des',i:[['Jamón',162],['Chorizo',162],['Tocino',168],['Champiñón',143],['Vegetariano',156,'Champiñón, espinaca y queso panela']]},
 {h:'Club Sandwich del Patio',p:168,inc:'des',n:'Pan de masa madre con crujientes papas a la francesa.'},
 {h:'Chilaquiles sencillos',p:125,inc:'des',g:[SAL],n:'Salsa verde, ranchera o mole, con frijoles refritos. Agrega:',i:[['Pollo deshebrado',140],['Carne asada',155],['Huevo',137],['Pechuga asada',155],['Pechuga empanizada',168],['Milanesa de res',168]]},
-{h:'Enchiladas rellenas de pollo',p:144,inc:'des',g:[ENC,{t:'Enchiladas',x:[['Hacerlas suizas',24]],w:['Salsa',['Verdes','Rojas']]}],n:'Verdes, rojas o enmoladas. Las verdes y rojas pueden ser suizas por $24 más.'},
+{h:'Enchiladas rellenas de pollo',p:144,inc:'des',g:[ENC,{t:'Enchiladas',x:[['Hacerlas suizas',X(24)]],w:['Salsa',['Verdes','Rojas']]}],n:'Verdes, rojas o enmoladas. Las verdes y rojas pueden ser suizas por $'+X(24)+' más.'},
 {h:'Molletes de queso (2 pz)',p:132,inc:'des',n:'Pan crujiente con mezcla de quesos gratinados. Con:',i:[['Jamón',148],['Chorizo',148],['Tocino',158],['Pechuga asada',168],['Pechuga empanizada',178],['Milanesa',178],['Molletes El Patio',165,'Gouda, mozzarella y parmesano con tocino crujiente y rebanadas de aguacate']]}]},
 {id:'com',tab:'Menú 3 tiempos',side:'Lado B',sub:'Menús de 3 tiempos',b:[
 {h:'Menú de El Patio',p:135,inc:'men',g:[PT,ST,EXT,G3,SUI],u:'<b>Incluye:</b> vaso de agua y plato de frijoles refritos',s:T3},
-{h:'Tercer tiempo',n:'Pregunta por el guisado del día; lo eliges al pedir el Menú de El Patio. Las enchiladas verdes pueden ser suizas por $24 más.',tags:['Pollo en mole verde','Pollo en mole rojo','Cochinita pibil','Enmoladas (3 pz)','Tacos dorados (3 pz)','Enchiladas verdes (3 pz)']},
+{h:'Tercer tiempo',n:'Pregunta por el guisado del día; lo eliges al pedir el Menú de El Patio. Las enchiladas verdes pueden ser suizas por $'+X(24)+' más.',tags:['Pollo en mole verde','Pollo en mole rojo','Cochinita pibil','Enmoladas (3 pz)','Tacos dorados (3 pz)','Enchiladas verdes (3 pz)']},
 {h:'Menú ejecutivo',p:173,c:1,inc:'men',u:'<b>Incluye:</b> vaso de agua y plato de frijoles refritos',g:[GUA,PT,ST,EXT],s:T3,n:'Incluye guarnición de ensalada y papas a la francesa o vegetales. Platillo fuerte:',i:[['Pechuga a la plancha'],['Pechuga empanizada'],['Pescaditos fritos (2 pz)'],['Milanesa de res'],['Filete de pescado','','Empanizado, empapelado, crema de chipotle o al ajillo',[{t:'Preparación',r:['Empanizado','Empapelado','Crema de chipotle','Al ajillo']}]],['Parrillada argentina','','Chorizo argentino y chistorra'],['Carne asada']]},
 {h:'Menú especial',p:197,c:1,inc:'men',u:'<b>Incluye:</b> vaso de agua y plato de frijoles refritos',g:[PT,ST,EXT],s:T3,n:'Platillo fuerte:',i:[['Hamburguesa Prime','','Pan brioche, 170 g de jugosa carne prime con queso amarillo, tocino y cebolla caramelizada, con papas a la francesa'],['Tampiqueña de arrachera','','150 g de jugosa arrachera con 2 dobladitas bañadas en la salsa que prefieras, papas a la francesa y guacamole',[SALT]]]}]},
 {id:'car',tab:'A la carta',side:'Lado C',sub:'Antojos y especialidades',cat:1,b:[
 {h:'Hamburguesas',i:[['Hamburguesa Prime',158,'Pan brioche, 170 g de jugosa carne prime con queso amarillo, tocino y cebolla caramelizada, con papas a la francesa'],['Cheese Burger',174,'Pan brioche, 170 g de carne prime, deep de quesos y tocino crujiente']]},
-{h:'Tortas',n:'Agrega queso gratinado por $25.',g:[gx('Queso gratinado',25)],i:[['Jamón',73],['Milanesa',83],['Pechuga empanizada',83],['Salchicha',73],['Huevo',73],['Cubana',88],['Hawaiana',77]]},
+{h:'Tortas',n:'Agrega queso gratinado por $'+X(25)+'.',g:[gx('Queso gratinado',25)],i:[['Jamón',73],['Milanesa',83],['Pechuga empanizada',83],['Salchicha',73],['Huevo',73],['Cubana',88],['Hawaiana',77]]},
 {h:'Queso fundido',p:107,n:'Mezcla de quesos con tortillas de harina y chimichurri. Solo queso, o con:',i:[['Chistorra',137],['Arrachera',165],['Asada',140],['Chorizo argentino',137]]},
 {h:'Ensaladas',i:[['Ensalada El Patio',146],['Ensalada César',139,'Pechuga de pollo asada, jamón, croutones y aderezo César'],['Ensalada del Chef',130,'Lechuga fresca, pollo deshebrado, jamón y huevo cocido'],['Ensalada de atún',127,'Atún, lechuga fileteada, jitomate, cebolla y chile verde con aderezo a base de mayonesa']]},
-{h:'Huaraches',n:'Untados con frijoles refritos de la casa, lechuga, queso fresco y crema. Queso gratinado por $35 más.',g:[gx('Queso gratinado',35)],i:[['Asada',125],['Suadero',125],['Pechuga de pollo',110],['Huevo',95],['Arrachera',156]]},
+{h:'Huaraches',n:'Untados con frijoles refritos de la casa, lechuga, queso fresco y crema. Queso gratinado por $'+X(35)+' más.',g:[gx('Queso gratinado',35)],i:[['Asada',125],['Suadero',125],['Pechuga de pollo',110],['Huevo',95],['Arrachera',156]]},
 {h:'Cortes',n:'250 g de jugosa carne con chiles toreados, cebollines y papas a la francesa.',g:[TER],i:[['Arrachera',278],['Rib Eye',298]]},
 {h:'Snacks',n:'Alitas y tiras de pollo en sabor búfalo, BBQ, mango habanero, lemon pepper o parmesano.',i:[['Papas a la francesa',80],['Dedos de queso (6 pz)',80],['Papas bacon',144,'Papas a la francesa con mezcla de quesos y tocino triturado'],['Orden de alitas (6 pz)',138,'',[SAB]],['Tiras de pollo (5 pz)',177,'',[SAB]]]},
-{h:'Tacos',n:'Orden de 3 piezas, con papa natural crujiente. Queso fundido por $25 más.',g:[gx('Queso fundido',25)],i:[['Suadero',153],['Campechano',128],['Bistec',153],['Arrachera',183],['Chistorra',135],['Pechuga de pollo',150],['Chorizo argentino',118]]},
+{h:'Tacos',n:'Orden de 3 piezas, con papa natural crujiente. Queso fundido por $'+X(25)+' más.',g:[gx('Queso fundido',25)],i:[['Suadero',153],['Campechano',128],['Bistec',153],['Arrachera',183],['Chistorra',135],['Pechuga de pollo',150],['Chorizo argentino',118]]},
 {h:'Pastas',i:[['Pasta El Patio',107,'Cremosa mezcla de queso gouda, mozzarella y parmesano con cubos de pollo empanizado'],['3 quesos',89],['A la boloñesa',89],['Al pesto',83],['Al burro',80]]},
 {h:'Pitas',n:'Crujiente pan pita con mezcla de quesos y jocoque.',i:[['3 quesos',85],['Ibérica',85,'Mezcla de quesos y jamón'],['Pollo',97,'Pechuga de pollo salteada con cebolla y jalapeño'],['Chistorra',88,'Mezcla de quesos con chistorra dorada']]}]},
 {id:'beb',tab:'Bebidas',side:'Lado D',sub:'Para acompañar',b:[
@@ -431,9 +433,9 @@ const D=[
 {id:'ext',tab:'Extras',side:'Bonus track',sub:'Por si te quedaste con ganas',b:[
 {h:'Extras',i:[['Orden de papas a la francesa',80],['Queso extra',35],['Orden de frijoles refritos de la casa',30],['Refil de vaso de agua',15],['Jarra de agua, 1 L',50]]}]},
 {id:'nav',tab:'Menú Navideño',nav:1,b:[]}];
-const $=s=>document.querySelector(s),qa=s=>document.querySelectorAll(s),tabs=$('[role=tablist]'),pan=$('#panels'),m=v=>v===''||v==null?'':'$'+v,T={},C={};
+const $=s=>document.querySelector(s),qa=s=>document.querySelectorAll(s),tabs=$('[role=tablist]'),pan=$('#panels'),m=v=>v===''||v==null?'':'$'+X(v),T={},C={};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const ctl=(k,n,p,g,inc)=>{T[k]={n,p,g,inc};return g.length
+const ctl=(k,n,p,g,inc)=>{T[k]={n,p:X(p),g,inc};return g.length
  ?`<span class="q cfg" data-k="${k}"><output></output><button class="a" type="button" aria-label="Elegir opciones y agregar ${n}">+<span> Agregar</span></button></span>`
  :`<span class="q" data-k="${k}"><button class="m" type="button" aria-label="Quitar uno">−</button><output>0</output><button class="a" type="button" aria-label="Agregar ${n}">+<span> Agregar</span></button></span>`};
 
@@ -631,6 +633,10 @@ au.onplay=au.onpause=()=>{const p=!au.paused;document.body.classList.toggle('pla
  $('#hp').textContent=p?'❚❚ Pausar el disco':'♪ Poner el disco';$('#mt').textContent=p?'Pausar música':'Poner música';
  $('#mp .ic').textContent=p?'❚❚':'▶';$('#mp').setAttribute('aria-label',p?'Pausar música':'Reproducir música')};
 $('#hp').onclick=$('#mp').onclick=tog;
+/* arranca sola al abrir; si el navegador la bloquea, arranca con el primer toque o tecla */
+const GE=['pointerdown','pointerup','touchend','keydown'],ge=e=>{if(e.target.closest&&e.target.closest('#mp,#hp'))return;au.play().catch(()=>{})},gx0=()=>GE.forEach(x=>removeEventListener(x,ge,true));
+au.addEventListener('play',gx0);
+au.play().catch(()=>GE.forEach(x=>addEventListener(x,ge,true)));
 setInterval(()=>{if(au.paused)return;const n=document.createElement('span');n.className='note';n.textContent=['♪','♫','♪'][Math.random()*3|0];n.style.left=(25+Math.random()*50)+'%';n.style.setProperty('--dx',(Math.random()*90-45)+'px');n.onanimationend=()=>n.remove();$('.deck').append(n)},900);
 
 /* luces del patio */
@@ -643,4 +649,3 @@ paint();
 </script>
 </body>
 </html>
-
