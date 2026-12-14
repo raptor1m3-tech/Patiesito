@@ -310,7 +310,6 @@ body{font-size:16px}
   <div>
    <p class="sub">Cocina de casa, desde 1999</p>
    <h1>El Patio</h1>
-   <p>Un patio con plantas, discos de vinilo sonando de fondo y comida hecha al momento. Ven a desayunar, a comer o a quedarte un rato más.</p>
    <div class="acts">
     <a class="btn" href="#carta">Ver la carta</a>
     <button class="btn" id="hp" type="button">♪ Poner el disco</button>
@@ -443,10 +442,11 @@ const ctl=(k,n,p,g,inc)=>{T[k]={n,p:X(p),g,inc};return g.length
 const NAV=[['Entrada',[['Ensalada','Lechuga, queso cabra, arándano, aguacate'],['Crema de verduras'],['Carpacho de betabel']]],
 ['Primer plato',[['Pasta al pesto'],['Pasta de quesos'],['Pasta al burro'],['Pasta a la boloñesa']]],
 ['Plato fuerte',[['Pechuga a la manzana'],['Pechuga a la cordón blue'],['Pierna enchilada'],['Filete de res al vino tinto con champiñones'],['Filete de pescado con quesos y chipotle']]],
+['Guarnición del plato fuerte',[['Verduras al vapor'],['Puré de papa']]],
 ['Postre',[['Ensalada de manzana'],['Carlota de durazno']]],
 ['Bebida',[['Clericot de frutos rojos'],['Ponche'],['Refresco']]]];
 const navHTML=()=>`<div class="nv"><div class="lights" aria-hidden="true"></div><div class="nv-d" aria-hidden="true">${[[7,20],[93,16],[12,58],[88,46],[50,9],[26,84],[74,78],[95,90]].map(([x,y],i)=>`<i class="sk" style="left:${x}%;top:${y}%;animation-delay:${-i*.7}s">✦</i>`).join('')}<svg class="nv-sp l" viewBox="0 0 120 200"><use href="#sp"/></svg><svg class="nv-sp r" viewBox="0 0 120 200"><use href="#sp"/></svg><i class="bb"></i><i class="bb s"></i></div>
-<div class="nv-in"><p class="nv-k">El Patio · Nochebuena</p><h2>Menú Navideño</h2><p class="nv-w">Para <b class="nvp"></b>: elige una opción de cada uno de los 5 tiempos.</p><p class="nv-pg" id="nvpg" role="status"></p>
+<div class="nv-in"><p class="nv-k">El Patio · Nochebuena</p><h2>Menú Navideño</h2><p class="nv-w">Para <b class="nvp"></b>: elige una opción de cada tiempo (el plato fuerte lleva guarnición a elegir).</p><p class="nv-pg" id="nvpg" role="status"></p>
 ${NAV.map(([h,l],c)=>`<section class="nc"><h3><span>${h}</span></h3><div class="nd" role="radiogroup" aria-label="${h}">${l.map(([n,s],d)=>`<button type="button" role="radio" aria-checked="false" data-c="${c}" data-d="${d}"><span>${n}${s?`<small>${s}</small>`:''}</span><i aria-hidden="true">✓</i></button>`).join('')}</div></section>`).join('')}
 <p class="nv-f">✦ Feliz Navidad ✦</p></div></div>`;
 
@@ -606,7 +606,7 @@ function paint(bump){
  qa('#panels .q').forEach(q=>{const n=mc[q.dataset.k]||0;q.classList.toggle('has',n>0);q.querySelector('output').textContent=q.classList.contains('cfg')?'×'+n:n});
  qa('.nd button').forEach(b=>b.setAttribute('aria-checked',navOf(AP)[b.dataset.c]==b.dataset.d));
  qa('.nvp').forEach(e=>e.textContent=pnm(AP));
- {const o=navOf(AP),n=Object.keys(o).length,mm=NAV.filter((_,c)=>o[c]==null).map(x=>x[0].toLowerCase()),g=$('#nvpg');qa('#pnav .nc').forEach((x,c)=>x.classList.toggle('miss',n>0&&o[c]==null));g.classList.toggle('done',n==NAV.length);g.innerHTML=!n?'Si lo pides, elige los 5 tiempos para poder enviarlo.':n<NAV.length?'Llevas '+n+' de '+NAV.length+'. Falta: '+mm.join(', ')+'.':'✓ Menú completo para '+esc(pnm(AP))+'. <button type="button" class="nvnext">Siguiente persona</button>'}
+ {const o=navOf(AP),n=Object.keys(o).length,mm=NAV.filter((_,c)=>o[c]==null).map(x=>x[0].toLowerCase()),g=$('#nvpg');qa('#pnav .nc').forEach((x,c)=>x.classList.toggle('miss',n>0&&o[c]==null));g.classList.toggle('done',n==NAV.length);g.innerHTML=!n?'Si lo pides, elige todos los tiempos para poder enviarlo.':n<NAV.length?'Llevas '+n+' de '+NAV.length+'. Falta: '+mm.join(', ')+'.':'✓ Menú completo para '+esc(pnm(AP))+'. <button type="button" class="nvnext">Siguiente persona</button>'}
  whoPaint();$('#sum').innerHTML=sumHTML();
  document.body.classList.toggle('hascart',cnt>0);
  $('#cn').textContent='· '+cnt+(cnt==1?' platillo':' platillos');$('#ct').textContent=$('#tot').textContent='$'+tot;
@@ -649,3 +649,4 @@ paint();
 </script>
 </body>
 </html>
+
