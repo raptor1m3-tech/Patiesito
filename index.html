@@ -439,12 +439,12 @@ const ctl=(k,n,p,g,inc)=>{T[k]={n,p:X(p),g,inc};return g.length
  :`<span class="q" data-k="${k}"><button class="m" type="button" aria-label="Quitar uno">−</button><output>0</output><button class="a" type="button" aria-label="Agregar ${n}">+<span> Agregar</span></button></span>`};
 
 /* Menú Navideño: una pieza por tiempo y por persona */
-const NAV=[['Entrada',[['Ensalada','Lechuga, queso cabra, arándano, aguacate'],['Crema de verduras'],['Carpacho de betabel']]],
-['Primer plato',[['Pasta al pesto'],['Pasta de quesos'],['Pasta al burro'],['Pasta a la boloñesa']]],
-['Plato fuerte',[['Pechuga a la manzana'],['Pechuga a la cordón blue'],['Pierna enchilada'],['Filete de res al vino tinto con champiñones'],['Filete de pescado con quesos y chipotle']]],
-['Guarnición del plato fuerte',[['Verduras al vapor'],['Puré de papa']]],
-['Postre',[['Ensalada de manzana'],['Carlota de durazno']]],
-['Bebida',[['Clericot de frutos rojos'],['Ponche'],['Refresco']]]];
+const NAV=[['Entrada',[['Ensalada El Patio','Lechuga fresca, queso de cabra, arándanos, aguacate y aderezo especial de la casa.'],['Crema de verduras'],['Carpaccio de betabel','Láminas de betabel, queso de cabra y aderezo especial de la casa.']]],
+['Primer plato',[['Pasta al pesto'],['Pasta de cuatro quesos'],['Pasta al burro'],['Pasta a la boloñesa']]],
+['Plato fuerte',[['Pechuga a la manzana','Rellena de queso crema y manzana caramelizada, bañada en una suave salsa cremosa de guajillo.'],['Pechuga cordón bleu','Pechuga empanizada, rellena de jamón y queso gouda.'],['Filete de res en salsa de vino tinto','Jugoso filete de res bañado en salsa de vino tinto, acompañado de espárragos.'],['Filete de pescado gratinado con chipotle','Filete de pescado, gratinado con una mezcla de quesos, champiñones y salsa de chipotle.']]],
+['Guarnición del plato fuerte',[['Puré de papa'],['Verduras al vapor']]],
+['Postre',[['Ensalada de manzana']]],
+['Bebida',[['Copa de clericot de frutos rojos'],['Ponche'],['Refresco']]]];
 const navHTML=()=>`<div class="nv"><div class="lights" aria-hidden="true"></div><div class="nv-d" aria-hidden="true">${[[7,20],[93,16],[12,58],[88,46],[50,9],[26,84],[74,78],[95,90]].map(([x,y],i)=>`<i class="sk" style="left:${x}%;top:${y}%;animation-delay:${-i*.7}s">✦</i>`).join('')}<svg class="nv-sp l" viewBox="0 0 120 200"><use href="#sp"/></svg><svg class="nv-sp r" viewBox="0 0 120 200"><use href="#sp"/></svg><i class="bb"></i><i class="bb s"></i></div>
 <div class="nv-in"><p class="nv-k">El Patio · Nochebuena</p><h2>Menú Navideño</h2><p class="nv-w">Para <b class="nvp"></b>: elige una opción de cada tiempo (el plato fuerte lleva guarnición a elegir).</p><p class="nv-pg" id="nvpg" role="status"></p>
 ${NAV.map(([h,l],c)=>`<section class="nc"><h3><span>${h}</span></h3><div class="nd" role="radiogroup" aria-label="${h}">${l.map(([n,s],d)=>`<button type="button" role="radio" aria-checked="false" data-c="${c}" data-d="${d}"><span>${n}${s?`<small>${s}</small>`:''}</span><i aria-hidden="true">✓</i></button>`).join('')}</div></section>`).join('')}
@@ -649,4 +649,3 @@ paint();
 </script>
 </body>
 </html>
-
