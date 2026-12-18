@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="logo.png">
 <title>El Patio, cocina de casa desde 1999</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
 <style>
+@supports not (aspect-ratio:1){.deck::before{content:"";display:block;padding-top:100%}}
+.nodlg dialog{position:fixed;left:0;right:0;bottom:0;z-index:100;display:none;overflow:auto}.nodlg dialog[open]{display:block}
 .blk .s .st{display:block;margin:.55rem 0 .15rem;color:var(--ink)}.blk .s .st i{font-style:normal;color:var(--mute)}.blk .s .opts{display:block;margin:0 0 .2rem .1rem;padding-left:.8rem;border-left:1px solid var(--line)}.blk .s .opt{display:block;color:var(--ink)}.blk .s .opt small{display:block;color:var(--mute);font-size:.86rem}.blk .s .or{display:block;color:var(--mute);font-size:.82rem;font-style:italic;margin:.1rem 0}.blk .up{margin:.1rem 0 .5rem;color:var(--mute);font-size:.92rem}.blk .up b{color:var(--ink);font-weight:500}.bvr .chips{display:flex;flex-wrap:wrap;gap:.5rem}
 :root{--bg:#141b17;--bg2:#1b251f;--ink:#ebe5d4;--mute:#a9b3a2;--sage:#8fa58a;--brass:#c8a96b;--line:rgba(200,169,107,.35);
 --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Jost","Helvetica Neue",Arial,sans-serif;
@@ -14,7 +17,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--sans);overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 20% 0,rgba(143,165,138,.16),transparent 55%),radial-gradient(ellipse at 90% 60%,rgba(200,169,107,.09),transparent 50%);pointer-events:none}
+body::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;background:radial-gradient(ellipse at 20% 0,rgba(143,165,138,.16),transparent 55%),radial-gradient(ellipse at 90% 60%,rgba(200,169,107,.09),transparent 50%);pointer-events:none}
 a{color:var(--brass)}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
 .sprig{fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round}
@@ -34,11 +37,11 @@ header,main,footer{position:relative;z-index:1}
 .btn{display:inline-block;border:1px solid var(--brass);color:var(--ink);text-decoration:none;padding:.7rem 1.4rem;border-radius:999px;font:400 1rem var(--sans);background:none;cursor:pointer;transition:background .2s,transform .15s}
 .btn:hover{background:rgba(200,169,107,.16)}
 .btn:active{transform:scale(.97)}
-.deck{position:relative;aspect-ratio:1;width:min(100%,440px);justify-self:center}
-.rec{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#0b0e0c 0 2px,#161c18 2px 4px);box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 0 0 6px #0b0e0c;animation:spin 4s linear infinite paused}
+.deck{position:relative;aspect-ratio:1;width:100%;max-width:440px;justify-self:center}
+.rec{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;background:repeating-radial-gradient(circle,#0b0e0c 0 2px,#161c18 2px 4px);box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 0 0 6px #0b0e0c;animation:spin 4s linear infinite paused}
 .playing .rec,.playing .mp .d{animation-play-state:running}
-.rec::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 18%,rgba(255,255,255,.1) 25%,transparent 32% 68%,rgba(255,255,255,.08) 75%,transparent 82%)}
-.lab{position:absolute;inset:26%;border-radius:50%;background:#ece8dd url(logo.png) center/cover;box-shadow:0 0 0 4px rgba(0,0,0,.4),0 0 0 7px #0b0e0c}
+.rec::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 18%,rgba(255,255,255,.1) 25%,transparent 32% 68%,rgba(255,255,255,.08) 75%,transparent 82%)}
+.lab{position:absolute;top:26%;right:26%;bottom:26%;left:26%;border-radius:50%;background:#ece8dd url(logo.png) center/cover;box-shadow:0 0 0 4px rgba(0,0,0,.4),0 0 0 7px #0b0e0c}
 .arm{position:absolute;right:-6%;top:-4%;width:46%;height:70%;transform-origin:88% 8%;transform:rotate(-26deg);transition:transform 1.4s cubic-bezier(.4,0,.2,1)}
 .playing .arm{transform:rotate(-4deg)}
 .arm i{position:absolute;right:10%;top:4%;width:7px;height:78%;background:linear-gradient(var(--brass),#8a7240);border-radius:4px;transform:rotate(14deg);transform-origin:top}
@@ -112,7 +115,7 @@ footer{text-align:center;padding:2rem 1.5rem 7rem;color:var(--mute);font-size:.8
 .mp .ic{position:absolute;left:.35rem;top:50%;transform:translateY(-50%);width:40px;text-align:center;font-size:.65rem;color:#17201b}
 .mp .t{overflow:hidden;min-width:0}
 .mp small{display:block;color:var(--mute);font-size:.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-dialog{border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0;border-radius:18px 18px 0 0;width:min(520px,100%);max-height:90vh;max-height:92dvh;margin:auto auto 0;font:inherit}
+dialog{border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0;border-radius:18px 18px 0 0;width:100%;max-width:520px;max-height:90vh;max-height:92dvh;margin:auto auto 0;font:inherit}
 @media(min-width:700px){dialog{margin:auto;border-radius:18px}}
 dialog::backdrop{background:rgba(8,12,10,.72);backdrop-filter:blur(3px)}
 dialog[open]{animation:up .35s ease}
@@ -218,7 +221,7 @@ nav button.nvt[aria-selected=true]{color:#fff;background:linear-gradient(120deg,
 /* Menú Navideño */
 .nv{position:relative;max-width:760px;margin:0 auto;border-radius:20px;background:radial-gradient(ellipse at 50% 0,#fcf6e6,#efe3c5 72%);color:#2a2d1c;border:1px solid #c8a96b;box-shadow:0 0 0 6px rgba(200,169,107,.12),0 0 0 7px rgba(200,169,107,.5),0 30px 70px rgba(0,0,0,.55),0 0 90px rgba(200,169,107,.2);overflow:hidden;padding:4.4rem 1.3rem 3rem}
 .nv .lights path{stroke:rgba(74,90,44,.6)}
-.nv-d{position:absolute;inset:0;pointer-events:none;z-index:0}
+.nv-d{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:0}
 .sk{position:absolute;font-style:normal;color:#c39a3a;font-size:1.15rem;text-shadow:0 0 10px rgba(255,214,120,.95);animation:tw 2.2s ease-in-out infinite alternate}
 .nv-sp{position:absolute;bottom:-22px;width:130px;color:#4a5a2c;opacity:.9}
 .nv-sp.l{left:-30px;transform:rotate(62deg)}
@@ -342,7 +345,7 @@ body{font-size:16px}
 </section>
 <footer>Todos nuestros platillos son preparados al momento. Gracias por tu visita y por el tiempo de espera.<br>Maqueta visual de ejemplo, no es el sitio oficial.</footer>
 
-<audio id="au" loop preload="auto" src="musica.mp3"></audio>
+<audio id="au" loop preload="metadata" src="musica.mp3"></audio>
 <button class="mp" id="mp" type="button" aria-label="Reproducir música"><span class="d"></span><span class="ic">▶</span><span class="t"><span id="mt">Poner música</span><small>Elvis Presley · If Every Day Was Like Christmas</small></span></button>
 <button class="bar" id="bar" type="button" aria-label="Ver tu pedido"><span><b id="ct">$0</b> <span id="cn"></span></span><span class="vp">Ver pedido</span></button>
 
@@ -374,6 +377,17 @@ body{font-size:16px}
 
 
 <div id="tt" hidden role="status" aria-live="polite"></div>
+<script>
+/* compatibilidad: navegadores sin <dialog> (Android viejo, iOS < 15.4, navegadores internos) */
+(function(){if(typeof HTMLDialogElement==='function'&&HTMLDialogElement.prototype.showModal)return;
+document.documentElement.className+=' nodlg';
+var ds=document.getElementsByTagName('dialog');
+for(var i=0;i<ds.length;i++)(function(d){
+d.showModal=d.show=function(){d.setAttribute('open','')};
+d.close=function(){d.removeAttribute('open')};
+try{Object.defineProperty(d,'open',{get:function(){return d.hasAttribute('open')}})}catch(e){}
+})(ds[i])})();
+</script>
 <script>
 /* SVC: 1 = mostrar «Comer aquí / Para llevar» (para la carta abierta después de diciembre); 0 = oculto (cenas navideñas por reserva) */
 const SVC=0;
@@ -628,15 +642,16 @@ $('#wa').onclick=e=>{link();if(!$('#wa').getAttribute('href')){e.preventDefault(
 
 /* música */
 const au=$('#au');
-function tog(){au.paused?au.play().catch(()=>{}):au.pause()}
+function pl(){try{const p=au.play();if(p&&p.catch)p.catch(()=>{});return p}catch(e){}}
+function tog(){au.paused?pl():au.pause()}
 au.onplay=au.onpause=()=>{const p=!au.paused;document.body.classList.toggle('playing',p);
  $('#hp').textContent=p?'❚❚ Pausar el disco':'♪ Poner el disco';$('#mt').textContent=p?'Pausar música':'Poner música';
  $('#mp .ic').textContent=p?'❚❚':'▶';$('#mp').setAttribute('aria-label',p?'Pausar música':'Reproducir música')};
 $('#hp').onclick=$('#mp').onclick=tog;
 /* arranca sola al abrir; si el navegador la bloquea, arranca con el primer toque o tecla */
-const GE=['pointerdown','pointerup','touchend','keydown'],ge=e=>{if(e.target.closest&&e.target.closest('#mp,#hp'))return;au.play().catch(()=>{})},gx0=()=>GE.forEach(x=>removeEventListener(x,ge,true));
+const GE=['pointerdown','pointerup','touchend','keydown'],ge=e=>{if(e.target.closest&&e.target.closest('#mp,#hp'))return;pl()},gx0=()=>GE.forEach(x=>removeEventListener(x,ge,true));
 au.addEventListener('play',gx0);
-au.play().catch(()=>GE.forEach(x=>addEventListener(x,ge,true)));
+{const arm=()=>GE.forEach(x=>addEventListener(x,ge,true));try{const p=au.play();if(p&&p.catch)p.catch(arm);else arm()}catch(e){arm()}}
 setInterval(()=>{if(au.paused)return;const n=document.createElement('span');n.className='note';n.textContent=['♪','♫','♪'][Math.random()*3|0];n.style.left=(25+Math.random()*50)+'%';n.style.setProperty('--dx',(Math.random()*90-45)+'px');n.onanimationend=()=>n.remove();$('.deck').append(n)},900);
 
 /* luces del patio */
