@@ -377,6 +377,7 @@ body{font-size:16px}
 
 
 <div id="tt" hidden role="status" aria-live="polite"></div>
+<script src="config.js"></script>
 <script>
 /* compatibilidad: navegadores sin <dialog> (Android viejo, iOS < 15.4, navegadores internos) */
 (function(){if(typeof HTMLDialogElement==='function'&&HTMLDialogElement.prototype.showModal)return;
@@ -638,7 +639,20 @@ $('#qn').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.setAttrib
 $('#nm').oninput=$('#nt').oninput=link;$('#mn').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,3);link()};
 
 function link(){link0()}
-$('#wa').onclick=e=>{link();if(!$('#wa').getAttribute('href')){e.preventDefault();NEED[0]&&NEED[0][1]();return}setTimeout(()=>{if($('#dr').open)$('#dr').close()},300)};
+
+/* envío a cocina */
+let sentSig='';
+function aCocina(){
+ const sv=$('#sv [aria-checked=true]'),o={nombre:cl($('#nm').value,40),tipo:sv?sv.dataset.v:'',mesa:sv&&sv.dataset.v=='Comer aquí'?$('#mn').value:'',estado:'nuevo',
+ total:Object.keys(C).reduce((a,k)=>a+C[k]*T[k].p,0),ajustes:[...qa('#qn [aria-checked=true]')].map(x=>x.textContent).join(', '),notas:cl($('#nt').value,300),
+ personas:act().map(p=>({n:pnm(p.id),items:linesOf(p.id).map(k=>({c:C[k],nombre:T[k].n,imp:C[k]*T[k].p,det:(T[k].d||[]).map(e=>(e.e?'Extra: ':e.g+': ')+(e.e?e.v:dv(e)))})),
+ extras:[...incOf(p.id).map(i=>i=='men'?'Incluye: '+mvTxt(p.id):'Desayuno: '+INC.des.items.join(', ')+', '+BV[p.id]),...navTxt(p.id).map(([a,b])=>'🎄 '+a+': '+b)]}))};
+ const sig=JSON.stringify(o);if(sig===sentSig)return;sentSig=sig;
+ const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8),E=window.EP||{};
+ if(E.db){o.creado={'.sv':'timestamp'};fetch(E.db+'/pedidos/'+id+'.json',{method:'PUT',keepalive:true,body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw 0}).catch(()=>{sentSig=''})}
+ else{try{const a=JSON.parse(localStorage.ep_pedidos||'{}');o.creado=Date.now();a[id]=o;localStorage.ep_pedidos=JSON.stringify(a)}catch(e){}}
+}
+$('#wa').onclick=e=>{link();if(!$('#wa').getAttribute('href')){e.preventDefault();NEED[0]&&NEED[0][1]();return}aCocina();setTimeout(()=>{if($('#dr').open)$('#dr').close()},300)};
 
 /* música */
 const au=$('#au');
@@ -664,3 +678,4 @@ paint();
 </script>
 </body>
 </html>
+
