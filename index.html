@@ -343,7 +343,7 @@ body{font-size:16px}
   <svg class="sprig" viewBox="0 0 120 200" aria-hidden="true"><use href="#sp"/></svg>
  </div>
 </section>
-<footer>Todos nuestros platillos son preparados al momento. Gracias por tu visita y por el tiempo de espera.<br>Maqueta visual de ejemplo, no es el sitio oficial.</footer>
+<footer>Todos nuestros platillos son preparados al momento. Gracias por tu visita y por el tiempo de espera.</footer>
 
 <audio id="au" loop preload="metadata" src="musica.mp3"></audio>
 <button class="mp" id="mp" type="button" aria-label="Reproducir música"><span class="d"></span><span class="ic">▶</span><span class="t"><span id="mt">Poner música</span><small>Elvis Presley · If Every Day Was Like Christmas</small></span></button>
@@ -392,7 +392,7 @@ try{Object.defineProperty(d,'open',{get:function(){return d.hasAttribute('open')
 <script>
 /* SVC: 1 = mostrar «Comer aquí / Para llevar» (para la carta abierta después de diciembre); 0 = oculto (cenas navideñas por reserva) */
 const SVC=0;
-/* PRUEBA: 1 = todos los precios en $0 (prueba con conocidos); 0 = precios reales */
+/* PRUEBA: 1 = precios en $0; 0 = precios reales */
 const PRUEBA=1,X=n=>PRUEBA?0:n;
 const WA='525569395408',TELT='55 6939 5408',ADDR='Av. 1° de Mayo, Manzana 031, San Lorenzo, 54000 Tlalnepantla, Estado de México',MAP='https://share.google/jo8pHwcm10a6oHSkU',IG='https://www.instagram.com/elpatio_rest',
 FINE='Se abre WhatsApp con tu pedido listo; solo toca enviar.';
@@ -613,7 +613,7 @@ function link0(){const a=$('#wa'),sv=$('#sv [aria-checked=true]'),n=cl($('#nm').
  $('#svw').classList.toggle('ok',!!sv);$('#nmw').classList.toggle('ok',!!n);
  k.hidden=!NEED.length;k.innerHTML=NEED.length?'<p>Para enviar, falta:</p><ul>'+NEED.map((x,i)=>`<li><button type="button" data-i="${i}"><span>${esc(x[0])}</span><em>Completar</em></button></li>`).join('')+'</ul>':'';
  if(!ps.length||NEED.length){a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.textContent=!ps.length?'Agrega algo a tu pedido':NEED.length==1?'Falta 1 dato para enviar':'Faltan '+NEED.length+' datos para enviar';f.textContent='Toca lo que falta en la lista de arriba.';return}
- a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg(sv,n));a.removeAttribute('aria-disabled');a.textContent='Enviar pedido por WhatsApp';f.textContent=FINE}
+ const txt=msg(sv,n),fol=folio(txt);a.dataset.folio=fol;a.href='https://wa.me/'+WA+'?text='+encodeURIComponent('*Folio #'+fol+'*\n'+txt);a.removeAttribute('aria-disabled');a.textContent='Enviar pedido por WhatsApp';f.textContent=FINE}
 $('#chk').onclick=e=>{const b=e.target.closest('button');if(b&&NEED[b.dataset.i])NEED[b.dataset.i][1]()};
 function paint(bump){
  const ks=Object.keys(C),cnt=ks.reduce((a,k)=>a+C[k],0)+PS.reduce((a,p)=>a+Object.keys(navOf(p.id)).length,0),tot=ks.reduce((a,k)=>a+C[k]*T[k].p,0),ext=ks.reduce((a,k)=>a+C[k]*(T[k].p-T[k].p0),0),mc={};
@@ -640,19 +640,23 @@ $('#nm').oninput=$('#nt').oninput=link;$('#mn').oninput=e=>{e.target.value=e.tar
 
 function link(){link0()}
 
-/* envío a cocina */
+/* envío a cocina (mismo formato que lee cocina.html) */
 let sentSig='';
-function aCocina(){
- const sv=$('#sv [aria-checked=true]'),o={nombre:cl($('#nm').value,40),tipo:sv?sv.dataset.v:'',mesa:sv&&sv.dataset.v=='Comer aquí'?$('#mn').value:'',estado:'nuevo',
- total:Object.keys(C).reduce((a,k)=>a+C[k]*T[k].p,0),ajustes:[...qa('#qn [aria-checked=true]')].map(x=>x.textContent).join(', '),notas:cl($('#nt').value,300),
- personas:act().map(p=>({n:pnm(p.id),items:linesOf(p.id).map(k=>({c:C[k],nombre:T[k].n,imp:C[k]*T[k].p,det:(T[k].d||[]).map(e=>(e.e?'Extra: ':e.g+': ')+(e.e?e.v:dv(e)))})),
- extras:[...incOf(p.id).map(i=>i=='men'?'Incluye: '+mvTxt(p.id):'Desayuno: '+INC.des.items.join(', ')+', '+BV[p.id]),...navTxt(p.id).map(([a,b])=>'🎄 '+a+': '+b)]}))};
- const sig=JSON.stringify(o);if(sig===sentSig)return;sentSig=sig;
- const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8),E=window.EP||{};
- if(E.db){o.creado={'.sv':'timestamp'};fetch(E.db+'/pedidos/'+id+'.json',{method:'PUT',keepalive:true,body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw 0}).catch(()=>{sentSig=''})}
- else{try{const a=JSON.parse(localStorage.ep_pedidos||'{}');o.creado=Date.now();a[id]=o;localStorage.ep_pedidos=JSON.stringify(a)}catch(e){}}
+const SEED=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function folio(s){let h=0;for(const ch of SEED+s)h=(h*31+ch.charCodeAt(0))>>>0;return h.toString(36).toUpperCase().slice(-4)}
+function aCocina(fol){
+ const E=window.EP||{};if(fol===sentSig)return;sentSig=fol;
+ const sv=$('#sv [aria-checked=true]'),ps=act(),items=[],incluido=[];
+ ps.forEach(p=>{const id=p.id;
+  linesOf(id).forEach(k=>items.push({q:C[k],n:T[k].n,p:T[k].p,d:[...(ps.length>1?['Para: '+pnm(id)]:[]),...(T[k].d||[]).map(e=>e.e?'Extra: '+e.v:e.g+': '+dv(e))]}));
+  incOf(id).forEach(i=>incluido.push(i=='men'?{t:'Menú de El Patio · '+pnm(id),q:1,items:[mvTxt(id)]}:{t:'Desayuno · '+pnm(id),q:1,items:INC.des.items,bebidas:[BV[id]]}));
+  const nv=navTxt(id);if(nv.length)incluido.push({t:'🎄 Menú Navideño · '+pnm(id),q:1,items:nv.map(([a,b])=>a+': '+b)})});
+ const o={folio:fol,ts:{'.sv':'timestamp'},estado:'pendiente',nombre:cl($('#nm').value,40),servicio:sv?sv.dataset.v:'Pedido',mesa:sv&&sv.dataset.v=='Comer aquí'?$('#mn').value:'',personas:ps.length,items,incluido,ajustes:[...qa('#qn [aria-checked=true]')].map(x=>x.textContent),notas:cl($('#nt').value,300)};
+ if(!E.db){/* sin Firebase: se guarda en este navegador */
+  try{const L=JSON.parse(localStorage.patio_pedidos||'{}');o.ts=Date.now();L[SEED+fol]=o;localStorage.patio_pedidos=JSON.stringify(L)}catch(e){}return}
+ fetch(E.db.replace(/\/$/,'')+'/pedidos/'+SEED+fol+'.json',{method:'PUT',keepalive:true,body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw 0}).catch(()=>{sentSig='';toast('No llegó a cocina. Envía el mensaje de WhatsApp.')})
 }
-$('#wa').onclick=e=>{link();if(!$('#wa').getAttribute('href')){e.preventDefault();NEED[0]&&NEED[0][1]();return}aCocina();setTimeout(()=>{if($('#dr').open)$('#dr').close()},300)};
+$('#wa').onclick=e=>{link();if(!$('#wa').getAttribute('href')){e.preventDefault();NEED[0]&&NEED[0][1]();return}aCocina($('#wa').dataset.folio);setTimeout(()=>{if($('#dr').open)$('#dr').close()},300)};
 
 /* música */
 const au=$('#au');
@@ -678,4 +682,3 @@ paint();
 </script>
 </body>
 </html>
-
