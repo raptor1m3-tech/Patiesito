@@ -377,7 +377,6 @@ body{font-size:16px}
 
 
 <div id="tt" hidden role="status" aria-live="polite"></div>
-<script src="config.js"></script>
 <script>
 /* compatibilidad: navegadores sin <dialog> (Android viejo, iOS < 15.4, navegadores internos) */
 (function(){if(typeof HTMLDialogElement==='function'&&HTMLDialogElement.prototype.showModal)return;
@@ -645,16 +644,15 @@ let sentSig='';
 const SEED=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function folio(s){let h=0;for(const ch of SEED+s)h=(h*31+ch.charCodeAt(0))>>>0;return h.toString(36).toUpperCase().slice(-4)}
 function aCocina(fol){
- const E=window.EP||{};if(fol===sentSig)return;sentSig=fol;
+ if(fol===sentSig)return;sentSig=fol;
  const sv=$('#sv [aria-checked=true]'),ps=act(),items=[],incluido=[];
  ps.forEach(p=>{const id=p.id;
   linesOf(id).forEach(k=>items.push({q:C[k],n:T[k].n,p:T[k].p,d:[...(ps.length>1?['Para: '+pnm(id)]:[]),...(T[k].d||[]).map(e=>e.e?'Extra: '+e.v:e.g+': '+dv(e))]}));
   incOf(id).forEach(i=>incluido.push(i=='men'?{t:'Menú de El Patio · '+pnm(id),q:1,items:[mvTxt(id)]}:{t:'Desayuno · '+pnm(id),q:1,items:INC.des.items,bebidas:[BV[id]]}));
   const nv=navTxt(id);if(nv.length)incluido.push({t:'🎄 Menú Navideño · '+pnm(id),q:1,items:nv.map(([a,b])=>a+': '+b)})});
- const o={folio:fol,ts:{'.sv':'timestamp'},estado:'pendiente',nombre:cl($('#nm').value,40),servicio:sv?sv.dataset.v:'Pedido',mesa:sv&&sv.dataset.v=='Comer aquí'?$('#mn').value:'',personas:ps.length,items,incluido,ajustes:[...qa('#qn [aria-checked=true]')].map(x=>x.textContent),notas:cl($('#nt').value,300)};
- if(!E.db){/* sin Firebase: se guarda en este navegador */
-  try{const L=JSON.parse(localStorage.patio_pedidos||'{}');o.ts=Date.now();L[SEED+fol]=o;localStorage.patio_pedidos=JSON.stringify(L)}catch(e){}return}
- fetch(E.db.replace(/\/$/,'')+'/pedidos/'+SEED+fol+'.json',{method:'PUT',keepalive:true,body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw 0}).catch(()=>{sentSig='';toast('No llegó a cocina. Envía el mensaje de WhatsApp.')})
+ const o={id:SEED+fol,folio:fol,ts:Date.now(),estado:'pendiente',nombre:cl($('#nm').value,40),servicio:sv?sv.dataset.v:'Pedido',mesa:sv&&sv.dataset.v=='Comer aquí'?$('#mn').value:'',personas:ps.length,items,incluido,ajustes:[...qa('#qn [aria-checked=true]')].map(x=>x.textContent),notas:cl($('#nt').value,300)};
+ /* canal de pruebas: no requiere cuenta ni configuración */
+ fetch('https://ntfy.sh/elpatio-pruebas-a97fe8e3c72d',{method:'POST',keepalive:true,body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw 0}).catch(()=>{sentSig='';toast('No llegó a cocina. Envía el mensaje de WhatsApp.')})
 }
 $('#wa').onclick=e=>{link();if(!$('#wa').getAttribute('href')){e.preventDefault();NEED[0]&&NEED[0][1]();return}aCocina($('#wa').dataset.folio);setTimeout(()=>{if($('#dr').open)$('#dr').close()},300)};
 
